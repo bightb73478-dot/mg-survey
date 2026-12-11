@@ -165,6 +165,30 @@ body{font-size:17px}
 .ct .tel small,.ct .line small,.ct .nav small{display:block;font-size:13px;font-weight:500;opacity:.92;margin:0;line-height:1.2;color:#fff}
 
 .ct .cp{display:block;width:100%;max-width:320px;box-sizing:border-box;margin:8px auto 0;height:44px;border:2px solid #c8102e;background:transparent;color:#c8102e;font-size:15px;font-weight:700;border-radius:12px;cursor:pointer;font-family:inherit}
+
+/*CT2*/
+section.ct .tel{padding-top:16px;padding-bottom:2px}
+section.ct{padding:14px 14px 16px}
+section.ct .card{max-width:270px;margin:0 auto 10px}
+section.ct .ctt{display:block;font-size:17px;margin:0 0 10px}
+section.ct .ctb{max-width:340px;margin:0 auto}
+section.ct .nav,section.ct .tel,section.ct .line{max-width:none;width:100%;margin:0;height:58px;border-radius:12px}
+section.ct .nav b,section.ct .tel b,section.ct .line b{font-size:17px}
+section.ct .row2{display:flex;gap:8px;margin-top:8px}
+section.ct .telw{position:relative;flex:1;min-width:0}
+section.ct .line{flex:1;min-width:0;width:auto}
+section.ct .tel,section.ct .line{height:64px}
+section.ct .cp{position:absolute;top:4px;right:4px;width:auto;max-width:none;height:20px;margin:0;padding:0 6px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;line-height:1}
+section.ct .qrw{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;color:var(--sub);font-size:13px;line-height:1.4}
+section.ct .qr{width:96px;height:96px;margin:0}
+@media (min-width:900px){
+section.ct{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-areas:"card t" "card b" "card q";column-gap:32px;align-items:center;text-align:left;padding:28px 32px}
+section.ct .card{grid-area:card;max-width:none;width:100%;margin:0}
+section.ct .ctt{grid-area:t;font-size:20px;text-align:left;margin-bottom:12px;align-self:end}
+section.ct .ctb{grid-area:b;max-width:none;width:100%;margin:0}
+section.ct .qrw{grid-area:q;justify-content:flex-start;align-self:start;margin-top:16px}
+section.ct .nav,section.ct .tel,section.ct .line{height:68px}
+}
 </style>
 </head>
 <body>
@@ -223,9 +247,9 @@ body{font-size:17px}
 <details class="sh"><summary><i>📋</i><span class="tt"><b>共同配備</b><small>內裝照片與基本配備</small></span></summary><div class="sb"><img class="pic" src="hs_interior.jpg" alt="MG HS 內裝" loading="lazy"><ul class="fl"><li>MG Pilot 2.0 智慧駕駛輔助，含 ACC 車距維持巡航</li><li>盲點偵測、360° 環景影像</li><li>全 LED 燈組</li><li>10.1 吋懸浮式觸控螢幕，有線 Apple CarPlay 與 Android Auto</li><li>256 色環艙氣氛燈</li><li>定速巡航、電動折疊後視鏡</li></ul><p class="nt">配備整理自公開報導與原廠資料，實際以車輛與原廠規格為準。</p></div></details>
 
 </div>
-<section class="ct"><img class="card" src="hd_card.jpg" alt="馮昱 名片" loading="lazy"><b>想試乘或了解詳細報價</b><p>順怡 MG 汽車潭子所　馮昱</p><p class="ad">台中市潭子區中山路一段 420 號</p><p><a class="nav" href="https://www.google.com/maps?cid=15185426104242297293"><b>📍 導航到門市</b><small>點我可導航</small></a></p><p><a class="tel" href="tel:+886970016200"><b>📞 電話 0970-016-200</b><small>點我直接撥打</small></a></p><p><button type="button" class="cp" onclick="cpTel(this)">📋 複製電話號碼</button></p><p><a class="line" href="https://line.me/ti/p/QrZBX3_JUj"><b>💬 加 LINE 好友</b><small>點我開啟聊天</small></a></p><img class="qr" src="hs_line_qr.png" alt="LINE QR code"><p class="qrt">掃描 QR code 加 LINE</p></section>
+<section class="ct"><img class="card" src="hd_card.jpg" alt="馮昱 名片" loading="lazy"><b class="ctt">想試乘或了解詳細報價</b><div class="ctb"><a class="nav" href="https://www.google.com/maps?cid=15185426104242297293"><b>📍 導航到門市</b><small>點我可導航</small></a><div class="row2"><div class="telw"><a class="tel" href="tel:+886970016200"><b>📞 電話</b><small>0970-016-200</small></a><button type="button" class="cp" onclick="cpTel(this)">複製</button></div><a class="line" href="https://line.me/ti/p/QrZBX3_JUj"><b>💬 加 LINE</b><small>點我開啟聊天</small></a></div></div><div class="qrw"><img class="qr" src="hs_line_qr.png" alt="LINE QR code"><span>掃描 QR code<br>加 LINE 好友</span></div></section>
 <p class="ft">車輛照片來自 MG Taiwan 官網。配備整理自公開報導與原廠資料，實際以車輛與原廠規格為準。</p>
 </div>
 <script>(function(){var M={"a": "15t", "b": "max", "c": "20t", "d": "phev"},B=document.body;function pick(m,sc){if(!M[m])m="";B.setAttribute("data-m",m);document.querySelectorAll(".mb").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-m")===m)});try{if(m)history.replaceState(null,"","#"+M[m]);else history.replaceState(null,"","#")}catch(e){}if(sc&&m){var t=document.getElementById("p"+m);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}}document.querySelectorAll(".cb").forEach(function(x){x.addEventListener("click",function(){var c=x.getAttribute("data-c"),n=x.getAttribute("data-n");var im=document.getElementById("car");im.src="hs_"+c+"_f.jpg";im.alt="MG HS "+n;document.getElementById("cn").textContent=n;document.querySelectorAll(".cb").forEach(function(y){y.classList.toggle("on",y===x)})})});document.querySelectorAll(".mb").forEach(function(x){x.addEventListener("click",function(){pick(x.getAttribute("data-m"),true)})});var h=(location.hash||"").replace("#","");var f="";for(var k in M){if(M[k]===h)f=k}pick(f,false)})();</script>
-<script>function cpTel(b){var n="0970016200",d=function(){b.textContent="✓ 已複製 0970-016-200";setTimeout(function(){b.textContent="📋 複製電話號碼"},2000)};try{navigator.clipboard.writeText(n).then(d,f)}catch(e){f()}function f(){var t=document.createElement("textarea");t.value=n;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t);d()}}</script></body>
+<script>function cpTel(b){var n="0970016200",d=function(){b.textContent="已複製";setTimeout(function(){b.textContent="複製"},2000)};try{navigator.clipboard.writeText(n).then(d,f)}catch(e){f()}function f(){var t=document.createElement("textarea");t.value=n;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t);d()}}</script></body>
 </html>
