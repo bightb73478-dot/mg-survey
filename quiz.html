@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>選車小測驗</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f4f4f6;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1b1b1f}
+.w{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.by{text-align:center;font-size:12.5px;color:#777}
+h1{margin:6px 0 4px;text-align:center;font-size:25px}
+.sub{text-align:center;color:#777;font-size:13.5px;margin:0 0 16px}
+.bar{height:6px;background:#e3e3e8;border-radius:3px;overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;background:#c8102e;width:0;transition:width .25s}
+.cnt{text-align:right;font-size:12px;color:#888;margin:0 0 10px}
+.q{background:#fff;border-radius:16px;padding:18px 14px 14px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.q h2{margin:0 0 14px;font-size:20px;text-align:center}
+.o{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px;border:2px solid #e4e4e9;background:#fff;border-radius:14px;font-size:17px;font-weight:600;text-align:left;cursor:pointer;color:#1b1b1f}
+.o:active,.o:hover{border-color:#c8102e;background:#fff5f6}
+.o i{font-style:normal;font-size:28px;width:34px;text-align:center}
+.o small{display:block;font-weight:400;font-size:12.5px;color:#888;margin-top:2px}
+.bk{display:block;margin:8px auto 0;background:none;border:0;color:#888;font-size:14px;padding:8px}
+.res img{width:100%;border-radius:14px;display:block}
+.tag{display:inline-block;background:#c8102e;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;margin:14px 0 6px}
+.res h2{margin:0;font-size:28px}
+.pr{color:#c8102e;font-weight:800;font-size:19px;margin:2px 0 12px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.why div{background:#f4f4f6;border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;font-weight:600}
+.why i{display:block;font-style:normal;font-size:24px;margin-bottom:3px}
+.plan{border:2px solid #c8102e;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.plan b{font-size:16px}
+.plan ul{margin:8px 0 0;padding:0;list-style:none}
+.plan li{padding:7px 0;border-top:1px solid #f0d5d9;font-size:15px;display:flex;gap:8px}
+.plan li:first-child{border-top:0}
+.nt{font-size:12px;color:#888;margin:8px 0 0}
+.bt{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:15px 10px;font-size:18px;font-weight:700;margin:0 0 10px}
+.b1{background:#c8102e;color:#fff}.b2{background:#fff;color:#c8102e;border:2px solid #c8102e}.b3{background:#06c755;color:#fff}
+.alt{text-align:center;font-size:13.5px;color:#666;margin:6px 0}
+.alt a{color:#c8102e;font-weight:700}
+.rs{display:block;margin:6px auto 0;background:none;border:0;color:#888;font-size:14px;padding:8px}
+.res .q{text-align:center}.plan{text-align:left}.hide{display:none}
+</style></head><body><div class="w">
+<div class="by">順怡 MG 汽車潭子所　銷售顧問 馮昱</div>
+<h1>選車小測驗</h1><p class="sub">約 30 秒，幫您找到適合的車</p>
+<div id="qa"><div class="bar"><i id="pb"></i></div><div class="cnt" id="cn"></div><div class="q"><h2 id="qt"></h2><div id="qo"></div><button class="bk" id="bk" type="button">‹ 上一題</button></div></div>
+<div id="rs" class="res hide"></div>
+</div>
+<script>
+var W=function(){var a=Array.prototype.slice.call(arguments);return function(A){return a.indexOf(A.why)>-1}};
+var Q=[
+{id:"why",t:"這次為什麼來看車？",o:[["🙋","自己要買",{}],["🔄","換掉舊車",{}],["🧒","幫小孩買代步車",{}],["👨‍👩‍👧","幫家人看車",{}],["🏢","公司或工作用車",{}],["👀","先隨便看看",{}]]},
+{id:"kid1",on:W(2),t:"小孩主要怎麼用這台車？",o:[["🎒","上下學、日常代步",{ZS:2}],["🏙️","上班通勤",{ZS:2,HS:1}],["🛍️","偶爾出門用",{ZS:2}]]},
+{id:"kid2",on:W(2),t:"小孩的開車經驗？",o:[["🔰","剛拿駕照，新手",{ZS:3}],["🚗","已經開過一陣子",{ZS:1,HS:1}]]},
+{id:"kid3",on:W(2),t:"最看重什麼？",o:[["🅿️","好開好停、省心",{ZS:2}],["🛡️","安全與駕駛輔助",{HS:2}],["😎","外型好看、有質感",{HS:1,ZS:1}]]},
+{id:"fam1",on:W(3),t:"這台車是誰要開？",o:[["👴","長輩",{ZS:1,HS:1}],["👫","太太或先生",{HS:1,ZS:1}],["🧑","子女",{ZS:1,HS:1}]]},
+{id:"fam2",on:W(3),t:"這台車通常坐幾個人？",o:[["🧍","1～2 人",{ZS:2,HS:1}],["👨‍👦","3～4 人",{HS:2,ZS:1,G50:1}],["🚌","5 人以上",{G50:4}]]},
+{id:"fam3",on:W(3),t:"最看重什麼？",o:[["🅿️","好開好停、省心",{ZS:2}],["🛋️","空間大、坐起來舒服",{G50:2,HS:1}],["🛡️","安全與駕駛輔助",{HS:2}]]},
+{id:"work",on:W(4),t:"主要用來做什麼？",o:[["🤝","載人接送客戶",{}],["📦","載貨或工具",{}],["🚗","業務跑外面",{}],["🧑‍💼","員工通勤",{ZS:2}]]},
+{id:"w0",on:function(A){return A.why==4&&A.work==0},t:"通常載幾位客人？",o:[["🧍","1～3 位",{HS:2,ZS:1}],["👥","4 位以上",{G50:4}]]},
+{id:"w1",on:function(A){return A.why==4&&A.work==1},t:"載的是什麼？",o:[["🧰","工具、小件貨物",{ZS:1,HS:2}],["📦","大件或多件貨物",{G50:3,HS:1}]]},
+{id:"w2",on:function(A){return A.why==4&&A.work==2},t:"一天大概跑多遠？",o:[["🏙️","市區短程",{ZS:2}],["🛣️","長程、跨縣市",{HS:2}]]},
+{id:"use",on:W(0,1),t:"平常怎麼用車？",o:[["🏙️","市區通勤、買菜接送",{ZS:2,HS:1}],["👨‍👩‍👧","週末全家出遊",{HS:2,G50:1}],["⛰️","長途、跑山、載比較多東西",{HS:2,G50:1}],["✅","以上都有",{HS:2,ZS:1,G50:1}]]},
+{id:"ppl",on:W(0,1),t:"車上通常坐幾個人？",o:[["🧍","1～2 人",{ZS:2,HS:1}],["👨‍👦","3～4 人",{HS:2,ZS:1,G50:1}],["🚌","5 人以上，常載長輩小孩",{G50:4}]]},
+{id:"care",on:W(0,1),t:"最在意什麼？",o:[["🅿️","好開好停、省心",{ZS:2}],["🛋️","空間大、坐起來舒服",{G50:2,HS:1}],["🚀","動力、配備、駕馭感",{HS:2,G50:1}],["😎","外型好看、有質感",{HS:2,ZS:1}]]},
+{id:"kind",on:W(5),t:"想先看哪一種車？",o:[["🅿️","小巧好停的",{ZS:3}],["🚙","中型 SUV",{HS:3}],["🚌","空間大的七人座",{G50:3}]]},
+{id:"bud",t:"預算大概多少？",o:[["💰","70 萬以內",{ZS:4}],["💰💰","70～90 萬",{HS:3,ZS:1}],["💰💰💰","90 萬以上",{G50:3,HS:1}]]},
+{id:"pay",t:"打算怎麼付款？",o:[["💵","全額現金",{pay:"cash"}],["🏦","貸款",{pay:"loan"}]]},
+{id:"olda",on:function(A){return A.why!=1},t:"家裡有舊車要換掉嗎？",o:[["🆕","沒有，直接買新車",{old:0}],["♻️","有，舊車要報廢",{old:1}],["🚗","有，舊車想估價折抵",{old:2}]]},
+{id:"oldb",on:W(1),t:"舊車打算怎麼處理？",o:[["♻️","報廢",{old:1}],["🚗","估價折抵",{old:2}]]}
+];
+var C={
+ZS:{n:"MG ZS",k:"入門休旅",p:"69.9 萬起",img:"dm_zs.jpg",url:"https://bightb73478-dot.github.io/mg-survey/zs.html",why:[["🅿️","好停好開"],["💰","入門價位"],["🧳","後廂 448 公升"]],
+ cash:["購車金 1.5 萬，或配件金 1.5 萬","伊萊克斯全能掃拖機器人（市價 2.19 萬）"],
+ loan:["元大 40 萬 40 期 0 利率","元大 67.9 萬 72 期 1.99%","TAC 裕融 67.9 萬 72 期 3.29%，再送配件金 8,000 元"]},
+HS:{n:"MG HS",k:"中型 SUV",p:"85.9 萬起",img:"dm_hs_f.jpg",url:"https://bightb73478-dot.github.io/mg-survey/hs.html",why:[["🚀","1.5T 180 匹"],["👨‍👩‍👧","全家夠用"],["🛡️","智駕配備齊全"]],
+ cash:["購車金或配件金 1.2 萬","第五年延長保固（價值 1.5 萬）","伊萊克斯全能掃拖機器人（市價 2.19 萬）"],
+ loan:["元大 70 萬 36 期 0 利率","低月付 80 萬 60 期 2.28%","TAC 低首付 83.9 萬 72 期 3.29%"]},
+G50:{n:"MG G50 PLUS",k:"七人座",p:"108.5 萬起",img:"dm_g50.jpg",url:"https://bightb73478-dot.github.io/mg-survey/g50.html",why:[["🚌","2+2+3 七人座"],["🛋️","第二排獨立座椅"],["🛡️","MG Pilot 2.0 智駕"]],
+ cash:["購車金或配件金 1.5 萬","伊萊克斯全能掃拖機器人（市價 2.19 萬）"],
+ loan:["100 萬 40 期 1.99%","88 萬 72 期 2.28%","裕融 106.5 萬 72 期 3.29%"]}
+};
+var FORM="https://form.jotform.com/263460916539061",LINE="https://line.me/ti/p/QrZBX3_JUj";
+var i=0,A={};
+function $(x){return document.getElementById(x)}
+function seq(){return Q.filter(function(q){return !q.on||q.on(A)})}
+function show(){
+ var S=seq(),q=S[i];$("qt").textContent=q.t;$("cn").textContent="第 "+(i+1)+" 題";$("pb").style.width=(i/(S.length)*100)+"%";
+ $("bk").style.visibility=i?"visible":"hidden";
+ var h="";q.o.forEach(function(o,j){h+='<button type="button" class="o" data-j="'+j+'"><i>'+o[0]+'</i><span>'+o[1]+'</span></button>'});
+ $("qo").innerHTML=h;
+ Array.prototype.forEach.call($("qo").querySelectorAll(".o"),function(b){b.onclick=function(){A[q.id]=+b.getAttribute("data-j");if(i<seq().length-1){i++;show()}else done()}});
+}
+$("bk").onclick=function(){if(i){i--;show()}};
+function done(){
+ var s={ZS:0,HS:0,G50:0},pay="cash";
+ var old=0;seq().forEach(function(q){var w=q.o[A[q.id]][2];for(var x in w){if(x=="pay")pay=w[x];else if(x=="old")old=w[x];else s[x]+=w[x]}});
+ var bud=A.bud,pref=bud==0?["ZS","HS","G50"]:bud==1?["HS","ZS","G50"]:["G50","HS","ZS"];
+ var r=pref.slice().sort(function(a,b){return s[b]-s[a]||pref.indexOf(a)-pref.indexOf(b)});
+ var c=C[r[0]],o=C[r[1]],pl=pay=="cash"?c.cash:c.loan;
+ var h='<div class="q"><img src="'+c.img+'" alt="'+c.n+'"><span class="tag">最適合您</span><h2>'+c.n+'</h2><div class="pr">'+c.k+'｜'+c.p+'</div><div class="why">';
+ c.why.forEach(function(w){h+='<div><i>'+w[0]+'</i>'+w[1]+'</div>'});
+ h+='</div><div class="plan"><b>'+(pay=="cash"?"💵 現金購車可選優惠":"🏦 貸款購車可選方案")+'</b><ul>';
+ pl.forEach(function(p){h+='<li><span>✔</span><span>'+p+'</span></li>'});
+ h+='</ul><p class="nt">各版本內容略有不同，實際以店內與原廠公告為準。</p></div>';
+ if(old==2)h+='<div class="plan"><b>🚗 舊車可以估價折抵</b><ul><li><span>✔</span><span>舊車還有殘值的話，可以估價折抵購車款項</span></li><li><span>加 LINE 傳車況與里程給我，我幫您估</span></li></ul></div>';
+ if(old==1)h+='<div class="plan"><b>♻️ 舊車可再申請補助</b><ul><li><span>✔</span><span>舊車出廠滿 10 年，報廢換新可申請汰舊換新再減 5 萬貨物稅</span></li><li><span>全部交給我來辦理，您什麼都不用做</span></li></ul><p class="nt">實際資格以財政部最新公告為準。</p><a class="bt b2" href="https://bightb73478-dot.github.io/mg-survey/guide_subsidy.html" target="_blank" rel="noopener" style="margin-top:8px">看舊換新補助條件 ›</a></div>';
+ h+='<a class="bt b1" href="'+FORM+'" target="_blank" rel="noopener">📅 預約試乘</a><a class="bt b2" href="'+c.url+'" target="_blank" rel="noopener">看 '+c.n.replace("MG ","")+' 完整介紹 ›</a><a class="bt b3" href="'+LINE+'" target="_blank" rel="noopener">💬 加 LINE 問我</a>';
+ h+='<p class="alt">也可以看看：<a href="'+o.url+'" target="_blank" rel="noopener">'+o.n+'（'+o.k+'）</a></p><button class="rs" type="button" id="rb">↻ 重新測驗</button></div>';
+ $("qa").classList.add("hide");$("rs").innerHTML=h;$("rs").classList.remove("hide");window.scrollTo(0,0);
+ $("rb").onclick=function(){i=0;A={};$("rs").classList.add("hide");$("qa").classList.remove("hide");show();window.scrollTo(0,0)};
+}
+show();
+</script></body></html>
