@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>價格許願池</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14120F;--bg2:#1D1A15;--line:#3A3328;--fg:#F2EDE4;--mute:#A89F8E;--gold:#C9A96A;--ink:#14120F;--err:#E8907F;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.6}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--line);z-index:5}
+#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+main{max-width:560px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-right)) 120px max(20px,env(safe-area-inset-left));min-height:100vh}
+.step{animation:in .32s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}#bar i{transition:none}}
+.brand{font-family:"Noto Serif TC",serif;color:var(--gold);letter-spacing:.3em;font-size:13px;margin:0 0 28px}
+h1,h2{font-family:"Noto Serif TC",serif;font-weight:700;line-height:1.4;margin:0 0 10px;text-wrap:balance}
+h1{font-size:30px}h2{font-size:23px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 22px;white-space:pre-line}
+.lead{color:var(--fg);opacity:.9;margin:0 0 26px}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.opt{width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold)}
+.opt.on{border-color:var(--gold);background:#2a241a;box-shadow:inset 0 0 0 1px var(--gold)}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.field{margin:0 0 20px}
+.field label{display:block;font-size:14px;color:var(--gold);margin:0 0 6px}
+.field .sub{color:var(--mute);font-size:13px;margin:-2px 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:120px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;margin-top:8px}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 40%);padding:28px max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.nav div{max-width:560px;margin:0 auto;display:flex;gap:12px}
+.btn{font:inherit;font-weight:500;border-radius:10px;padding:15px 20px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--ink);flex:1}
+.btn.ghost{background:transparent;color:var(--gold);flex:0 0 auto}
+.btn:disabled{opacity:.45;cursor:default}
+.err{color:var(--err);font-size:14px;min-height:22px;margin:6px 0 0}
+.sum{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:10px 0 20px}
+.sum div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0}
+.sum b{flex:0 0 5.5em;color:var(--gold);font-weight:500}
+.sum span{flex:1;min-width:0;overflow-wrap:anywhere}
+.done{text-align:center;padding-top:18vh}
+.done .mk{font-size:46px;color:var(--gold);font-family:"Noto Serif TC",serif}
+noscript{display:block;padding:40px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<main id="app"></main>
+<div class="nav" id="nav"><div></div></div>
+<noscript>請開啟 JavaScript 後再填寫。</noscript>
+<script>
+(function(){
+var FORM='263483842306056';
+var NONE='以上方案都不符合我的需求';
+var GEO={"order":["台北市","新北市","桃園市","台中市","台南市","高雄市","基隆市","新竹市","新竹縣","苗栗縣","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"],"d":{"台北市":["中正區","大同區","中山區","松山區","大安區","萬華區","信義區","士林區","北投區","內湖區","南港區","文山區"],"新北市":["板橋區","三重區","中和區","永和區","新莊區","新店區","樹林區","鶯歌區","三峽區","淡水區","汐止區","瑞芳區","土城區","蘆洲區","五股區","泰山區","林口區","深坑區","石碇區","坪林區","三芝區","石門區","八里區","平溪區","雙溪區","貢寮區","金山區","萬里區","烏來區"],"桃園市":["桃園區","中壢區","平鎮區","八德區","楊梅區","蘆竹區","大溪區","龍潭區","龜山區","大園區","觀音區","新屋區","復興區"],"台中市":["中區","東區","南區","西區","北區","北屯區","西屯區","南屯區","太平區","大里區","霧峰區","烏日區","豐原區","后里區","石岡區","東勢區","和平區","新社區","潭子區","大雅區","神岡區","大肚區","沙鹿區","龍井區","梧棲區","清水區","大甲區","外埔區","大安區"],"台南市":["中西區","東區","南區","北區","安平區","安南區","永康區","歸仁區","新化區","左鎮區","玉井區","楠西區","南化區","仁德區","關廟區","龍崎區","官田區","麻豆區","佳里區","西港區","七股區","將軍區","學甲區","北門區","新營區","後壁區","白河區","東山區","六甲區","下營區","柳營區","鹽水區","善化區","大內區","山上區","新市區","安定區"],"高雄市":["楠梓區","左營區","鼓山區","三民區","鹽埕區","前金區","新興區","苓雅區","前鎮區","旗津區","小港區","鳳山區","大寮區","鳥松區","林園區","仁武區","大樹區","大社區","岡山區","路竹區","橋頭區","梓官區","彌陀區","永安區","燕巢區","田寮區","阿蓮區","茄萣區","湖內區","旗山區","美濃區","內門區","杉林區","甲仙區","六龜區","茂林區","桃源區","那瑪夏區"],"基隆市":["仁愛區","信義區","中正區","中山區","安樂區","暖暖區","七堵區"],"新竹市":["東區","北區","香山區"],"新竹縣":["竹北市","竹東鎮","新埔鎮","關西鎮","湖口鄉","新豐鄉","芎林鄉","橫山鄉","北埔鄉","寶山鄉","峨眉鄉","尖石鄉","五峰鄉"],"苗栗縣":["苗栗市","頭份市","竹南鎮","後龍鎮","通霄鎮","苑裡鎮","卓蘭鎮","造橋鄉","西湖鄉","頭屋鄉","公館鄉","銅鑼鄉","三義鄉","大湖鄉","獅潭鄉","三灣鄉","南庄鄉","泰安鄉"],"宜蘭縣":["宜蘭市","羅東鎮","蘇澳鎮","頭城鎮","礁溪鄉","壯圍鄉","員山鄉","冬山鄉","五結鄉","三星鄉","大同鄉","南澳鄉"],"彰化縣":["彰化市","員林市","和美鎮","鹿港鎮","溪湖鎮","二林鎮","田中鎮","北斗鎮","花壇鄉","芬園鄉","大村鄉","永靖鄉","伸港鄉","線西鄉","福興鄉","秀水鄉","埔心鄉","埔鹽鄉","大城鄉","芳苑鄉","竹塘鄉","社頭鄉","二水鄉","田尾鄉","埤頭鄉","溪州鄉"],"南投縣":["南投市","埔里鎮","草屯鎮","竹山鎮","集集鎮","名間鄉","鹿谷鄉","中寮鄉","魚池鄉","國姓鄉","水里鄉","信義鄉","仁愛鄉"],"雲林縣":["斗六市","斗南鎮","虎尾鎮","西螺鎮","土庫鎮","北港鎮","古坑鄉","大埤鄉","莿桐鄉","林內鄉","二崙鄉","崙背鄉","麥寮鄉","東勢鄉","褒忠鄉","臺西鄉","元長鄉","四湖鄉","口湖鄉","水林鄉"],"嘉義市":["東區","西區"],"嘉義縣":["太保市","朴子市","布袋鎮","大林鎮","民雄鄉","溪口鄉","新港鄉","六腳鄉","東石鄉","義竹鄉","鹿草鄉","水上鄉","中埔鄉","竹崎鄉","梅山鄉","番路鄉","大埔鄉","阿里山鄉"],"屏東縣":["屏東市","潮州鎮","東港鎮","恆春鎮","萬丹鄉","長治鄉","麟洛鄉","九如鄉","里港鄉","鹽埔鄉","高樹鄉","萬巒鄉","內埔鄉","竹田鄉","新埤鄉","枋寮鄉","新園鄉","崁頂鄉","林邊鄉","南州鄉","佳冬鄉","琉球鄉","車城鄉","滿州鄉","枋山鄉","三地門鄉","霧台鄉","瑪家鄉","泰武鄉","來義鄉","春日鄉","獅子鄉","牡丹鄉"],"花蓮縣":["花蓮市","鳳林鎮","玉里鎮","新城鄉","吉安鄉","壽豐鄉","光復鄉","豐濱鄉","瑞穗鄉","富里鄉","秀林鄉","萬榮鄉","卓溪鄉"],"台東縣":["台東市","成功鎮","關山鎮","卑南鄉","大武鄉","太麻里鄉","東河鄉","長濱鄉","鹿野鄉","池上鄉","綠島鄉","延平鄉","海端鄉","達仁鄉","金峰鄉","蘭嶼鄉"],"澎湖縣":["馬公市","湖西鄉","白沙鄉","西嶼鄉","望安鄉","七美鄉"],"金門縣":["金城鎮","金湖鎮","金沙鎮","金寧鄉","烈嶼鄉","烏坵鄉"],"連江縣":["南竿鄉","北竿鄉","莒光鄉","東引鄉"]}};
+var CARS=[
+ {k:'zs1',n:'ZS 玩家版',p:'69.9'},{k:'zs2',n:'ZS 玩美版',p:'72.9'},{k:'zs3',n:'ZS 玩美 Cool 版',p:'74.9'},
+ {k:'hs1',n:'HS 1.5T 雋永典藏版',p:'85.9'},{k:'hs2',n:'HS 1.5T 雋永典藏 MAX 版',p:'88.9'},
+ {k:'hs3',n:'HS 2.0T 四驅版',p:'99.9'},{k:'hs4',n:'HS PHEV 油電版',p:'116.9'},
+ {k:'g1',n:'G50 PLUS 旗艦版',p:'108.5'},{k:'g2',n:'G50 PLUS 御席舒享版',p:'115.5'}];
+var T='TAC 裕融 3.29%｜貸款 ';
+var PLANS={
+ zs1:{items:['元大 0 利率｜貸款 40 萬 40 期，月付約 10,000 元','元大 1.99%｜貸款 67.9 萬 72 期，月付約 10,000 元',T+'67.9 萬 72 期，月付約 10,400 元，再送配件金 8,000 元']},
+ zs2:{items:['元大 0 利率｜貸款 40 萬 40 期，月付約 10,000 元','元大 1.99%｜貸款 70.9 萬 72 期，月付約 10,500 元',T+'70.9 萬 72 期，月付約 10,900 元，再送配件金 8,000 元']},
+ zs3:{items:['元大 0 利率｜貸款 40 萬 40 期，月付約 10,000 元','元大 1.99%｜貸款 72.9 萬 72 期，月付約 10,700 元',T+'72.9 萬 72 期，月付約 11,200 元，再送配件金 8,000 元']},
+ hs1:{items:['元大 0 利率｜貸款 70 萬 36 期，月付約 19,400 元','低月付 2.28%｜貸款 80 萬 60 期，月付約 14,100 元','TAC 低首付 3.29%｜貸款 83.9 萬 72 期，月付約 12,900 元']},
+ hs2:{note:'另享：限時免費升級精選套件（價值 5.2 萬）',items:['元大 0 利率｜貸款 70 萬 36 期，月付約 19,400 元','低月付 2.28%｜貸款 80 萬 60 期，月付約 14,100 元','TAC 低首付 3.29%｜貸款 86.9 萬 72 期，月付約 13,300 元']},
+ hs3:{items:['元大 0 利率｜貸款 80 萬 36 期，月付約 22,200 元','低月付 2.28%｜貸款 88 萬 72 期，月付約 13,100 元','TAC 低首付 3.29%｜貸款 97.9 萬 72 期，月付約 15,000 元']},
+ hs4:{note:'另享：升級 MG 專屬配備（價值 7.2 萬）',items:['元大 0 利率｜貸款 90 萬 36 期，月付約 25,000 元','低月付 2.28%｜貸款 100 萬 72 期，月付約 14,900 元','TAC 低首付 3.29%｜貸款 114.9 萬 72 期，月付約 17,600 元']},
+ g1:{note:'另享：限時升級 PREMIUM 套件（4.5 萬）',items:['優惠貸款 1.99%｜貸款 100 萬 40 期，月付約 25,900 元','優惠貸款 2.28%｜貸款 88 萬 72 期，月付約 13,100 元','裕融 3.29%｜貸款 106.5 萬 72 期，月付約 16,300 元']},
+ g2:{note:'已含前後排雙通風座椅＋PREMIUM 套件',items:['原廠優惠貸款方案，請專人為我試算月付']}
+};
+var ZSO=['伊萊克斯全能掃拖機器人（市價 2.19 萬）','配件金 1.5 萬','購車金 1.5 萬'];
+var ROBOT='伊萊克斯全能掃拖機器人（市價 2.19 萬）';
+var CASH={
+ zs1:{items:ZSO},zs2:{items:ZSO},zs3:{items:ZSO},
+ hs1:{items:['購車金或配件金 1.2 萬','第五年延長保固（價值 1.5 萬）',ROBOT]},
+ hs2:{note:'另享：限時免費升級精選套件（價值 5.2 萬）',items:['購車金或配件金 1.2 萬','第五年延長保固（價值 1.5 萬）',ROBOT]},
+ hs3:{items:['購車金或配件金 1.2 萬','第五年延長保固（價值 1.6 萬）',ROBOT]},
+ hs4:{note:'另享：升級 MG 專屬配備（價值 7.2 萬）',items:['購車金或配件金 1.6 萬','第五年延長保固（價值 1.8 萬）',ROBOT]},
+ g1:{note:'另享：限時升級 PREMIUM 套件（4.5 萬）',items:['購車金或配件金 1.5 萬',ROBOT]},
+ g2:{note:'已含前後排雙通風座椅＋PREMIUM 套件',items:['購車金或配件金 1 萬','其他優惠，請專人為我說明']}
+};
+var OTHER={x:'其他',other:true};
+var DOWN=['越少越好','10 萬以內','10 至 20 萬','20 至 30 萬','30 萬以上',OTHER];
+var MONTH=['8 千以內','8 千至 1 萬','1 萬至 1.2 萬','1.2 萬至 1.5 萬','1.5 萬以上',OTHER];
+
+var KEY='wish_pool_v1';
+var S={a:{},cur:'intro'};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.a){S=o}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function carOf(a){for(var i=0;i<CARS.length;i++){if(CARS[i].n+'｜'+CARS[i].p+' 萬'===a.car)return CARS[i]}return null}
+
+function oldFields(a){
+ var f=[{k:'om',l:'舊車車型',ph:'例如 Toyota Altis'},{k:'oy',l:'舊車年份',ph:'例如 2016',mode:'numeric'}];
+ if(a.old==='有，舊車想估價折抵'){
+  f.push({k:'ok',l:'舊車里程',s:'請填數字，單位：公里',ph:'例如 80000',mode:'numeric'});
+  f.push({k:'oc',l:'舊車顏色',ph:'例如 白色'});
+  f.push({k:'op',l:'希望舊車賣多少錢？',s:'請填數字，單位：萬元',ph:'例如 20',mode:'decimal'});
+ }
+ return f;
+}
+
+function steps(a){
+ var L=[];
+ L.push({id:'intro',type:'intro'});
+ L.push({id:'seen',type:'choice',t:'是否已經看過實車，並清楚自己的需求？',opts:['是，我已看過實車，也清楚自己要什麼','我看過實車了，但部分細節還想再請專人協助確認']});
+ L.push({id:'car',type:'choice',t:'想許願哪一台？',h:'標示為原廠車輛售價（萬元）',opts:CARS.map(function(c){return c.n+'｜'+c.p+' 萬'})});
+ L.push({id:'pay',type:'choice',t:'打算怎麼付款？',h:'選好後，下一頁會帶出對應的原廠優惠方案',opts:['全額現金','貸款']});
+ var c=carOf(a);
+ if(c&&a.pay==='貸款'){
+  var pl=PLANS[c.k];
+  L.push({id:'offer',type:'choice',t:'【'+c.n+'】請選貸款方案',h:(pl.note?pl.note+'。':'')+'月付為參考金額',opts:pl.items.concat([NONE])});
+  if(a.offer===NONE){
+   L.push({id:'down',type:'choice',t:'您期望的頭款是多少？',opts:DOWN});
+   L.push({id:'month',type:'choice',t:'您期望的月付是多少？',h:'超過原廠貸款方案上限者，可選擇其他銀行的貸款方案',opts:MONTH});
+  }
+ }else if(c&&a.pay==='全額現金'){
+  var co=CASH[c.k];
+  L.push({id:'offer',type:'choice',t:'【'+c.n+'】請選 1 項原廠優惠',h:co.note||'',opts:co.items});
+ }
+ L.push({id:'old',type:'choice',t:'有舊換新嗎？',opts:['沒有，直接買新車','有，舊車想估價折抵','有，舊車想報廢（可領補助）']});
+ if(a.old&&a.old!=='沒有，直接買新車'){L.push({id:'oldcar',type:'form',t:'舊車資料',fields:oldFields(a)})}
+ L.push({id:'acc',type:'form',t:'有其他配備需求嗎？',h:'例如：行車記錄器、隔熱紙、腳踏墊、車側踏板，也歡迎寫其他想法',fields:[{k:'acc',l:'',area:true,ph:'沒有請填「無」'}]});
+ L.push({id:'ins',type:'choice',t:'保險想怎麼規劃？',opts:['甲式','乙式','丙式','其他規劃']});
+ if(a.ins==='其他規劃'){L.push({id:'insx',type:'form',t:'其他規劃',fields:[{k:'insx',l:'',area:true,ph:'請簡單說明您的保險規劃'}]})}
+ L.push({id:'total',type:'form',t:'結合以上條件，您希望的總價是多少？',h:'請填數字，單位：萬元，以您選的車輛售價為基準',fields:[{k:'total',l:'',ph:'例如 70',mode:'decimal',num:true}]});
+ L.push({id:'contact',type:'contact',t:'最後，怎麼聯絡您？',h:'請務必填寫真實的稱呼與手機號碼，我們才能回覆您的許願。'});
+ L.push({id:'confirm',type:'confirm',t:'確認您的願望'});
+ return L;
+}
+
+var app=document.getElementById('app'),navEl=document.querySelector('#nav div'),barI=document.querySelector('#bar i');
+function h(tag,props,kids){var e=document.createElement(tag);if(props){for(var k in props){if(k==='class')e.className=props[k];else if(k==='text')e.textContent=props[k];else if(k.slice(0,2)==='on')e[k]=props[k];else e.setAttribute(k,props[k])}}
+ (kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+function ssel(){return steps(S.a)}
+function idx(L){for(var i=0;i<L.length;i++){if(L[i].id===S.cur)return i}return -1}
+function go(id){S.cur=id;save();render();window.scrollTo(0,0)}
+function next(){var L=ssel(),i=idx(L);if(i>=0&&i<L.length-1)go(L[i+1].id)}
+function back(){var L=ssel(),i=idx(L);if(i>0)go(L[i-1].id)}
+function btn(label,fn,cls){return h('button',{class:'btn'+(cls?' '+cls:''),type:'button',text:label,onclick:fn})}
+function setNav(showBack,nextBtn){navEl.innerHTML='';if(showBack)navEl.appendChild(btn('上一步',back,'ghost'));if(nextBtn)navEl.appendChild(nextBtn);document.getElementById('nav').style.display=(showBack||nextBtn)?'':'none'}
+function head(st){var k=[h('p',{class:'brand',text:'價格許願池'})];k.push(h(st.id==='intro'?'h1':'h2',{text:st.t||'價格許願池'}));if(st.h)k.push(h('p',{class:'hint',text:st.h}));return k}
+
+function render(){
+ var L=ssel(),i=idx(L);
+ if(i<0){S.cur='intro';i=0}
+ var st=L[i];
+ barI.style.width=(S.cur==='done'?100:Math.round(i/(L.length-1)*100))+'%';
+ app.innerHTML='';
+ var box=h('section',{class:'step'});app.appendChild(box);
+ var R=window['R_'+st.type];R(st,box,i);
+}
+
+window.R_intro=function(st,box){
+ box.appendChild(h('p',{class:'brand',text:'價格許願池'}));
+ box.appendChild(h('h1',{text:'說出您心中的理想價'}));
+ box.appendChild(h('p',{class:'lead',text:'本問卷希望提供給已經想購買這台車、但又有些猶豫的您，讓您有更多說出心中想法的空間。\n請依序告訴我們您理想的車款、付款方式與價格（以原廠車輛售價為基準），我們會親自看過並回覆您。'}));
+ box.lastChild.style.whiteSpace='pre-line';
+ var cb=h('input',{type:'checkbox',id:'ok'});cb.checked=!!S.a.ok;
+ box.appendChild(h('label',{class:'check',for:'ok'},[cb,h('span',{text:'我有購車意願，並願意如實填寫'})]));
+ var nb=btn('開始許願',function(){S.a.ok=true;save();next()});nb.disabled=!cb.checked;
+ cb.onchange=function(){nb.disabled=!cb.checked;S.a.ok=cb.checked;save()};
+ setNav(false,nb);
+};
+
+window.R_choice=function(st,box,i){
+ head(st).forEach(function(n){box.appendChild(n)});
+ var wrap=h('div',{class:'opts'});box.appendChild(wrap);
+ var cur=S.a[st.id]||'';
+ var extra=h('div');box.appendChild(extra);
+ var err=h('p',{class:'err'});box.appendChild(err);
+ var nb=null;
+ function showOther(){
+  extra.innerHTML='';
+  var v=cur.indexOf('其他：')===0?cur.slice(3):'';
+  var inp=h('input',{type:'text',placeholder:'請寫下您的想法',value:v});
+  inp.style.marginTop='12px';extra.appendChild(inp);
+  nb=btn('下一步',function(){var t=inp.value.trim();if(!t){err.textContent='請寫下您的想法';return}S.a[st.id]='其他：'+t;save();next()});
+  setNav(i>0,nb);setTimeout(function(){inp.focus()},50);
+ }
+ st.opts.forEach(function(o){
+  var other=typeof o==='object';var label=other?o.x:o;
+  var on=other?cur.indexOf('其他：')===0:cur===label;
+  var b=h('button',{class:'opt'+(on?' on':''),type:'button',text:label,onclick:function(){
+   Array.prototype.forEach.call(wrap.children,function(c){c.classList.remove('on')});b.classList.add('on');err.textContent='';
+   if(other){cur='其他：';showOther();return}
+   extra.innerHTML='';S.a[st.id]=label;cur=label;
+   if(st.id==='car'||st.id==='pay'){delete S.a.offer;delete S.a.down;delete S.a.month}
+   if(st.id==='offer'&&label!==NONE){delete S.a.down;delete S.a.month}
+   if(st.id==='old'&&label==='沒有，直接買新車'){['om','oy','ok','oc','op'].forEach(function(k){delete S.a[k]})}
+   if(st.id==='old'&&label==='有，舊車想報廢（可領補助）'){['ok','oc','op'].forEach(function(k){delete S.a[k]})}
+   save();setTimeout(next,220);
+  }});
+  wrap.appendChild(b);
+ });
+ if(cur.indexOf('其他：')===0){showOther()}else{setNav(i>0,null)}
+};
+
+function field(f,val,onchange){
+ var w=h('div',{class:'field'});
+ if(f.l)w.appendChild(h('label',{text:f.l}));
+ if(f.s)w.appendChild(h('p',{class:'sub',text:f.s}));
+ var el=f.area?h('textarea',{placeholder:f.ph||''}):h('input',{type:'text',placeholder:f.ph||'',inputmode:f.mode||'text'});
+ el.value=val||'';el.oninput=function(){onchange(el.value)};
+ w.appendChild(el);return w;
+}
+window.R_form=function(st,box,i){
+ head(st).forEach(function(n){box.appendChild(n)});
+ var err=h('p',{class:'err'});
+ st.fields.forEach(function(f){box.appendChild(field(f,S.a[f.k],function(v){S.a[f.k]=v;save()}))});
+ box.appendChild(err);
+ var nb=btn('下一步',function(){
+  for(var j=0;j<st.fields.length;j++){var f=st.fields[j],v=(S.a[f.k]||'').trim();S.a[f.k]=v;
+   if(!v){err.textContent='這題需要填寫'+(f.l?'（'+f.l+'）':'');return}
+   if(f.mode&&f.mode!=='text'&&(isNaN(Number(v))||Number(v)<0)){err.textContent='請填數字'+(f.l?'（'+f.l+'）':'');return}
+  }
+  save();next()});
+ setNav(i>0,nb);
+};
+
+window.R_contact=function(st,box,i){
+ head(st).forEach(function(n){box.appendChild(n)});
+ var err=h('p',{class:'err'});
+ box.appendChild(field({l:'怎麼稱呼您？',ph:'輸入姓名'},S.a.name,function(v){S.a.name=v;save()}));
+ box.appendChild(field({l:'手機號碼',s:'請填寫十碼手機號碼',ph:'0912345678',mode:'numeric'},S.a.phone,function(v){S.a.phone=v.replace(/\D/g,'').slice(0,10);save()}));
+ var cw=h('div',{class:'field'});cw.appendChild(h('label',{text:'您在哪個縣市？'}));
+ var cs=h('select');cs.appendChild(h('option',{value:'',text:'請選擇縣市'}));
+ GEO.order.forEach(function(c){var o=h('option',{value:c,text:c});if(S.a.county===c)o.selected=true;cs.appendChild(o)});
+ cw.appendChild(cs);box.appendChild(cw);
+ var dw=h('div',{class:'field'});box.appendChild(dw);
+ function drawD(){
+  dw.innerHTML='';if(!S.a.county)return;
+  dw.appendChild(h('label',{text:'您住哪一區？'}));
+  var ds=h('select');ds.appendChild(h('option',{value:'',text:'請選擇'}));
+  GEO.d[S.a.county].forEach(function(d){var o=h('option',{value:d,text:d});if(S.a.dist===d)o.selected=true;ds.appendChild(o)});
+  ds.onchange=function(){S.a.dist=ds.value;save()};dw.appendChild(ds);
+ }
+ cs.onchange=function(){S.a.county=cs.value;S.a.dist='';save();drawD()};
+ drawD();
+ box.appendChild(err);
+ var nb=btn('下一步',function(){
+  var a=S.a;a.name=(a.name||'').trim();
+  if(!a.name){err.textContent='請填寫稱呼';return}
+  if(!/^09\d{8}$/.test(a.phone||'')){err.textContent='請填寫零九開頭的十碼手機號碼';return}
+  if(!a.county){err.textContent='請選擇縣市';return}
+  if(!a.dist){err.textContent='請選擇區';return}
+  save();next()});
+ setNav(true,nb);
+};
+
+function summary(a){
+ var m=[['車款',a.car],['付款方式',a.pay],['方案／優惠',a.offer],['期望頭款',a.down],['期望月付',a.month],['期望總價',a.total?a.total+' 萬元':''],['舊換新',oldText(a)],['配件',a.acc],['保險',a.ins==='其他規劃'?'其他規劃：'+(a.insx||''):a.ins],['聯絡',(a.name||'')+'　'+(a.phone||'')],['地區',(a.county||'')+(a.dist||'')]];
+ return m.filter(function(r){return r[1]});
+}
+function oldText(a){
+ if(!a.old)return '';
+ if(a.old==='沒有，直接買新車')return a.old;
+ var p=[a.old,'車型 '+a.om,'年份 '+a.oy];
+ if(a.old==='有，舊車想估價折抵'){p.push('里程 '+a.ok+' 公里','顏色 '+a.oc,'希望賣 '+a.op+' 萬')}
+ return p.join('｜');
+}
+window.R_confirm=function(st,box,i){
+ head(st).forEach(function(n){box.appendChild(n)});
+ var sm=h('div',{class:'sum'});
+ summary(S.a).forEach(function(r){sm.appendChild(h('div',null,[h('b',{text:r[0]}),h('span',{text:r[1]})]))});
+ box.appendChild(sm);
+ box.appendChild(h('p',{class:'hint',text:'確認沒問題，請按下方按鈕送出。'}));
+ var err=h('p',{class:'err'});box.appendChild(err);
+ var nb=btn('把願望送出去',function(){
+  nb.disabled=true;nb.textContent='送出中…';err.textContent='';
+  var a=S.a,b=new URLSearchParams();
+  b.set('formID',FORM);
+  b.set('q2_q2_textbox0',a.name);b.set('q3_q3_textbox1',a.phone);b.set('q4_q4_textbox2',a.county);b.set('q5_q5_textbox3',a.dist);
+  b.set('q6_q6_textbox4',a.car);b.set('q7_q7_textbox5',a.pay);b.set('q8_q8_textarea6',a.offer||'');
+  b.set('q9_q9_textbox7',a.down||'');b.set('q10_q10_textbox8',a.month||'');b.set('q11_q11_textbox9',a.total?a.total+' 萬元':'');
+  b.set('q12_q12_textarea10',oldText(a));b.set('q13_q13_textarea11',a.acc||'');
+  b.set('q14_q14_textarea12',a.ins==='其他規劃'?'其他規劃：'+(a.insx||''):a.ins);b.set('q15_q15_textbox13',a.seen||'');
+  fetch('https://submit.jotform.com/submit/'+FORM,{method:'POST',mode:'no-cors',body:b}).then(function(){
+   try{localStorage.removeItem(KEY)}catch(e){}
+   S={a:{},cur:'done'};render();window.scrollTo(0,0);
+  }).catch(function(){nb.disabled=false;nb.textContent='把願望送出去';err.textContent='送出失敗，請確認網路後再按一次。您填的內容還在。'});
+ });
+ setNav(true,nb);
+};
+
+function renderDone(){
+ barI.style.width='100%';app.innerHTML='';
+ app.appendChild(h('section',{class:'step done'},[h('div',{class:'mk',text:'願望收到了'}),h('p',{class:'lead',text:'我們會親自看過，盡快回覆您。'})]));
+ setNav(false,null);
+}
+var _r=render;render=function(){if(S.cur==='done')return renderDone();_r()};
+render();
+})();
+</script>
+</body>
+</html>
