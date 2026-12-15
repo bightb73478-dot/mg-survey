@@ -44,8 +44,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .btn:disabled{opacity:.45;cursor:default}
 .err{color:var(--err);font-size:14px;min-height:22px;margin:6px 0 0}
 .sum{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin:10px 0 20px}
-.sum div{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.sum div:last-child{border:0}
+.sum .row{display:flex;gap:14px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;width:100%;cursor:pointer;align-items:flex-start}
+.sum .row:last-child{border-bottom:0}
+.sum .row i{flex:none;color:var(--gold);font-style:normal;font-size:13px;border:1px solid var(--gold);border-radius:20px;padding:0 10px;margin-top:2px}
 .sum b{flex:0 0 5.5em;color:var(--gold);font-weight:500}
 .sum span{flex:1;min-width:0;overflow-wrap:anywhere}
 .done{text-align:center;padding-top:18vh}
@@ -146,8 +147,16 @@ function h(tag,props,kids){var e=document.createElement(tag);if(props){for(var k
 function ssel(){return steps(S.a)}
 function idx(L){for(var i=0;i<L.length;i++){if(L[i].id===S.cur)return i}return -1}
 function go(id){S.cur=id;save();render();window.scrollTo(0,0)}
-function next(){var L=ssel(),i=idx(L);if(i>=0&&i<L.length-1)go(L[i+1].id)}
-function back(){var L=ssel(),i=idx(L);if(i>0)go(L[i-1].id)}
+function missing(st){var a=S.a;
+ if(st.type==='choice')return !a[st.id];
+ if(st.type==='form')return st.fields.some(function(f){return !(a[f.k]||'').toString().trim()});
+ if(st.type==='contact')return !(a.name&&a.phone&&a.county&&a.dist);
+ return false}
+function next(){var L=ssel(),i=idx(L);
+ if(S.ret){for(var j=i+1;j<L.length;j++){if(L[j].id==='confirm'){S.ret=false;return go('confirm')}if(missing(L[j]))return go(L[j].id)}S.ret=false;return go('confirm')}
+ if(i>=0&&i<L.length-1)go(L[i+1].id)}
+function back(){var L=ssel(),i=idx(L);if(S.ret){S.ret=false;return go('confirm')}if(i>0)go(L[i-1].id)}
+function edit(id){S.ret=true;go(id)}
 function btn(label,fn,cls){return h('button',{class:'btn'+(cls?' '+cls:''),type:'button',text:label,onclick:fn})}
 function setNav(showBack,nextBtn){navEl.innerHTML='';if(showBack)navEl.appendChild(btn('上一步',back,'ghost'));if(nextBtn)navEl.appendChild(nextBtn);document.getElementById('nav').style.display=(showBack||nextBtn)?'':'none'}
 function head(st){var k=[h('p',{class:'brand',text:'價格許願池'})];k.push(h(st.id==='intro'?'h1':'h2',{text:st.t||'價格許願池'}));if(st.h)k.push(h('p',{class:'hint',text:st.h}));return k}
@@ -260,7 +269,7 @@ window.R_contact=function(st,box,i){
 };
 
 function summary(a){
- var m=[['車款',a.car],['付款方式',a.pay],['方案／優惠',a.offer],['期望頭款',a.down],['期望月付',a.month],['期望總價',a.total?a.total+' 萬元':''],['舊換新',oldText(a)],['配件',a.acc],['保險',a.ins==='其他規劃'?'其他規劃：'+(a.insx||''):a.ins],['聯絡',(a.name||'')+'　'+(a.phone||'')],['地區',(a.county||'')+(a.dist||'')]];
+ var m=[['車款',a.car,'car'],['付款方式',a.pay,'pay'],['方案／優惠',a.offer,'offer'],['期望頭款',a.down,'down'],['期望月付',a.month,'month'],['舊換新',oldText(a),'old'],['配件',a.acc,'acc'],['保險',a.ins==='其他規劃'?'其他規劃：'+(a.insx||''):a.ins,'ins'],['期望總價',a.total?a.total+' 萬元':'','total'],['聯絡',(a.name||'')+'　'+(a.phone||''),'contact'],['地區',(a.county||'')+(a.dist||''),'contact']];
  return m.filter(function(r){return r[1]});
 }
 function oldText(a){
@@ -273,9 +282,9 @@ function oldText(a){
 window.R_confirm=function(st,box,i){
  head(st).forEach(function(n){box.appendChild(n)});
  var sm=h('div',{class:'sum'});
- summary(S.a).forEach(function(r){sm.appendChild(h('div',null,[h('b',{text:r[0]}),h('span',{text:r[1]})]))});
+ summary(S.a).forEach(function(r){sm.appendChild(h('button',{class:'row',type:'button',onclick:function(){edit(r[2])}},[h('b',{text:r[0]}),h('span',{text:r[1]}),h('i',{text:'修改'})]))});
  box.appendChild(sm);
- box.appendChild(h('p',{class:'hint',text:'確認沒問題，請按下方按鈕送出。'}));
+ box.appendChild(h('p',{class:'hint',text:'哪一項想改，直接點那一列就能回去修改。確認沒問題，請按下方按鈕送出。'}));
  var err=h('p',{class:'err'});box.appendChild(err);
  var nb=btn('把願望送出去',function(){
   nb.disabled=true;nb.textContent='送出中…';err.textContent='';
