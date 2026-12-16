@@ -18,13 +18,13 @@ h2 b{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle 
 .car{padding:8px;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
 .car i{position:absolute;left:6px;top:6px;margin:0;width:36px;height:36px;font-size:14px;z-index:2;box-shadow:0 4px 0 #161616}
 .pl{display:block;height:84px;background:#fff;border:3px solid #161616;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pl img{height:84px;width:auto;transform:scale(1.4)}
+.pl img{max-height:78px;max-width:94%;width:auto;height:auto}
 .nm{font-size:14px;font-weight:900;line-height:1.15}
 .pr{display:flex;align-items:baseline;justify-content:center;gap:4px;background:#E4002B;color:#fff;border:3px solid #161616;border-radius:10px;font-size:19px;font-weight:900;padding:1px 4px}
 .pr small{display:none}
 .y .pr{background:#E4002B}.b .pr,.o .pr{background:#FFD100;color:#161616}.b .pr small,.o .pr small{color:#161616}
 .big{background:#fff;border:5px solid #161616;border-radius:16px;box-shadow:0 7px 0 #161616;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
-.big img{height:150px;width:auto;transform:scale(1.35)}
+.big img{max-height:134px;max-width:92%;width:auto;height:auto}
 .y{background:#FFE866}.b{background:#7FDCF8}.o{background:#FFA866}
 .car.on,.of.on{transform:translateY(6px);box-shadow:0 1px 0 var(--ink);outline:5px solid var(--red)}
 .car.on:after,.of.on:after{content:"✓";position:absolute;right:8px;top:8px;z-index:3;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px}
@@ -48,7 +48,8 @@ label{display:block;font-weight:900;margin:0 4px 4px}
 <h2><b>1</b>想要哪一台？<small style="font-size:13px;font-weight:700">價格已含舊換新</small></h2><div class="cars" id="cars"></div>
 <div id="sec2" style="display:none"><h2><b>2</b><span id="h2t">這台的優惠</span></h2><div class="big" id="big"></div><div class="fixed" id="fixed"></div><div class="ofs" id="ofs"></div><div id="extra"></div>
 <input type="text" id="other" placeholder="其他想跟我們說的（選填）" style="margin-top:12px"></div>
-<h2><b>3</b>怎麼稱呼您？</h2>
+<h2><b>3</b>有舊車要換嗎？</h2><div class="ofs"><button type="button" class="of" id="oy">有舊車要換</button><button type="button" class="of" id="on">沒有，直接買新車</button></div><div id="oldf" style="display:none;margin-top:12px"><label for="oc">舊車廠牌、車款</label><input type="text" id="oc" placeholder="例如：Toyota Altis"><label for="oyr">舊車年份</label><input type="text" id="oyr" inputmode="numeric" maxlength="4" placeholder="例如：2015"></div>
+<h2><b>4</b>怎麼稱呼您？</h2>
 <label for="nm">稱呼</label><input type="text" id="nm" autocomplete="name" placeholder="例如：王先生">
 <label for="ph">手機（十碼）</label><input type="tel" id="ph" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="09xxxxxxxx">
 <div class="err" id="err"></div>
@@ -89,16 +90,21 @@ function renderOffers(){
  });
  if(cfg.extra){var e=document.createElement('button');e.type='button';e.className='of hot';e.textContent=cfg.extra;e.onclick=function(){extraOn=!extraOn;e.classList.toggle('on',extraOn)};ex.appendChild(e);ex.style.marginTop='12px'}
 }
+var old=null;function setOld(v){old=v;document.getElementById('oy').classList.toggle('on',v===1);document.getElementById('on').classList.toggle('on',v===0);document.getElementById('oldf').style.display=v===1?'block':'none'}
+document.getElementById('oy').onclick=function(){setOld(1)};document.getElementById('on').onclick=function(){setOld(0)};
 var go=document.getElementById('go'),err=document.getElementById('err');
 go.onclick=function(){
  var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.replace(/\s|-/g,''),ot=document.getElementById('other').value.trim();
  if(!car)return err.textContent='請先選一台車';
  if(!pick)return err.textContent='請選一項優惠';
  if(pick.s&&!subpick)return err.textContent='請再選一種貸款方案';
+ var oc=document.getElementById('oc').value.trim(),oyr=document.getElementById('oyr').value.trim();
+ if(old===null)return err.textContent='請選擇有沒有舊車要換';
+ if(old===1&&(!oc||!oyr))return err.textContent='請填舊車的廠牌車款和年份';
  if(!nm)return err.textContent='請寫下怎麼稱呼您';
  if(!/^09\d{8}$/.test(ph))return err.textContent='手機請填十碼，例如 0912345678';
  var cfg=car[4],ofs=[D999[0]+'（已含）'];(cfg.fix||[]).forEach(function(t){if(t.indexOf('加購')<0)ofs.push(t)});
- ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));if(ot)ofs.push('其他：'+ot);
+ ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年）':'舊換新：沒有');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
  var p=new URLSearchParams();p.set('formID','263489243196064');
  p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含舊換新 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
