@@ -48,7 +48,7 @@ label{display:block;font-weight:900;margin:0 4px 4px}
 <h2><b>1</b>想要哪一台？<small style="font-size:13px;font-weight:700">價格已含舊換新</small></h2><div class="cars" id="cars"></div>
 <div id="sec2" style="display:none"><h2><b>2</b><span id="h2t">這台的優惠</span></h2><div class="big" id="big"></div><div class="fixed" id="fixed"></div><div class="ofs" id="ofs"></div><div id="extra"></div>
 <input type="text" id="other" placeholder="其他想跟我們說的（選填）" style="margin-top:12px"></div>
-<h2><b>3</b>有舊車要換嗎？</h2><div class="ofs"><button type="button" class="of" id="oy">有舊車要換</button><button type="button" class="of" id="on">沒有，直接買新車</button></div><div id="oldf" style="display:none;margin-top:12px"><label for="oc">舊車廠牌、車款</label><input type="text" id="oc" placeholder="例如：Toyota Altis"><label for="oyr">舊車年份</label><input type="text" id="oyr" inputmode="numeric" maxlength="4" placeholder="例如：2015"></div>
+<h2><b>3</b>有舊車要汰舊換新嗎？</h2><div class="ofs"><button type="button" class="of" id="oy">有舊車，我要汰舊換新<small>貨物稅補貼合計 10 萬，價格即海報標示價</small></button><button type="button" class="of" id="on">沒有舊車，直接買新車<small>只有新購補貼 5 萬，價格會比標示價多 5 萬</small></button></div><div id="oldf" style="display:none;margin-top:12px"><label for="oc">舊車廠牌、車款</label><input type="text" id="oc" placeholder="例如：Toyota Altis"><label for="oyr">舊車年份</label><input type="text" id="oyr" inputmode="numeric" maxlength="4" placeholder="例如：2015"></div>
 <h2><b>4</b>怎麼稱呼您？</h2>
 <label for="nm">稱呼</label><input type="text" id="nm" autocomplete="name" placeholder="例如：王先生">
 <label for="ph">手機（十碼）</label><input type="tel" id="ph" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="09xxxxxxxx">
@@ -104,7 +104,7 @@ go.onclick=function(){
  if(!nm)return err.textContent='請寫下怎麼稱呼您';
  if(!/^09\d{8}$/.test(ph))return err.textContent='手機請填十碼，例如 0912345678';
  var cfg=car[4],ofs=[D999[0]+'（已含）'];(cfg.fix||[]).forEach(function(t){if(t.indexOf('加購')<0)ofs.push(t)});
- ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年）':'舊換新：沒有');if(ot)ofs.push('其他：'+ot);
+ ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
  var p=new URLSearchParams();p.set('formID','263489243196064');
  p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含舊換新 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
