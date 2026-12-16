@@ -65,7 +65,7 @@ function fx(t,s){var d=document.createElement('div');d.className='fx';d.innerHTM
 function renderOffers(){
  var cfg=car[4],fixed=document.getElementById('fixed'),ow=document.getElementById('ofs'),ex=document.getElementById('extra');
  document.getElementById('sec2').style.display='block';fixed.innerHTML='';ow.innerHTML='';ex.innerHTML='';
- fixed.appendChild(fx(D999[0],D999[1]));(cfg.fix||[]).forEach(function(t){fixed.appendChild(fx(t,t.indexOf('加購')>=0?'不用選，我們聯絡時再說明':'這台已含，不用選'))});
+ (cfg.fix||[]).forEach(function(t){fixed.appendChild(fx(t,t.indexOf('加購')>=0?'不用選，我們聯絡時再說明':'這台已含，不用選'))});
  document.getElementById('h2t').textContent=car[1]+'　'+cfg.lab;
  cfg.o.forEach(function(o,i){
   var b=document.createElement('button');b.type='button';b.className='of';b.textContent=o[ 't'];
