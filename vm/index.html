@@ -53,7 +53,7 @@ label{display:block;font-weight:900;margin:0 4px 4px}
 <h2><b>4</b>怎麼稱呼您？</h2>
 <label for="nm">稱呼</label><input type="text" id="nm" autocomplete="name" placeholder="例如：王先生">
 <label for="ph">手機（十碼）</label><input type="tel" id="ph" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="09xxxxxxxx">
-<h2><b>5</b>想看車或試乘嗎？<small style="font-size:13px;font-weight:700">可複選，選填</small></h2><div class="ofs"><button type="button" class="of tg" id="tdrive">想預約試乘</button><button type="button" class="of tg" id="tsee">想到店賞車</button></div>
+<h2><b>5</b>想看車或試乘嗎？<small style="font-size:13px;font-weight:700">可複選，選填</small></h2><div class="ofs"><button type="button" class="of tg" id="tdrive">想預約試乘</button><button type="button" class="of tg" id="tsee">想到店賞車</button><button type="button" class="of tg" id="tquote">想了解報價</button></div>
 <div class="err" id="err"></div>
 <button class="go" id="go">我選好了，出貨！</button><p class="fn">此按鈕僅為留下聯絡方式，不收任何費用。按下後將有專人與您聯繫。</p>
 </div>
@@ -96,7 +96,7 @@ var old=null;function fmt(n){return (Math.round(n*10)/10).toFixed(1)}
 function updOld(){var p=car?parseFloat(car[2]):null;document.getElementById('oy').innerHTML='<span>有舊車，我要汰舊換新<small>貨物稅補貼合計 10 萬</small></span><b>'+(p?fmt(p)+'<i> 萬</i>':'')+'</b>';document.getElementById('on').innerHTML='<span>沒有舊車，直接買新車<small>只有新購補貼 5 萬，要加 5 萬</small></span><b>'+(p?fmt(p+5)+'<i> 萬</i>':'')+'</b>'}
 updOld();function setOld(v){old=v;document.getElementById('oy').classList.toggle('on',v===1);document.getElementById('on').classList.toggle('on',v===0);document.getElementById('oldf').style.display=v===1?'block':'none'}
 document.getElementById('oy').onclick=function(){setOld(1)};document.getElementById('on').onclick=function(){setOld(0)};
-['tdrive','tsee'].forEach(function(i){var e=document.getElementById(i);e.onclick=function(){e.classList.toggle('on')}});var go=document.getElementById('go'),err=document.getElementById('err');
+['tdrive','tsee','tquote'].forEach(function(i){var e=document.getElementById(i);e.onclick=function(){e.classList.toggle('on')}});var go=document.getElementById('go'),err=document.getElementById('err');
 go.onclick=function(){
  var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.replace(/\s|-/g,''),ot=document.getElementById('other').value.trim();
  if(!car)return err.textContent='請先選一台車';
@@ -108,7 +108,7 @@ go.onclick=function(){
  if(!nm)return err.textContent='請寫下怎麼稱呼您';
  if(!/^09\d{8}$/.test(ph))return err.textContent='手機請填十碼，例如 0912345678';
  var cfg=car[4],ofs=[D999[0]+'（已含）'];(cfg.fix||[]).forEach(function(t){if(t.indexOf('加購')<0)ofs.push(t)});
- var want=[];if(document.getElementById('tdrive').classList.contains('on'))want.push('試乘');if(document.getElementById('tsee').classList.contains('on'))want.push('賞車');if(want.length)ofs.push('想預約：'+want.join('、'));var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
+ var want=[];if(document.getElementById('tdrive').classList.contains('on'))want.push('試乘');if(document.getElementById('tsee').classList.contains('on'))want.push('賞車');if(want.length)ofs.push('想預約：'+want.join('、'));if(document.getElementById('tquote').classList.contains('on'))ofs.push('想了解報價');var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
  var p=new URLSearchParams();p.set('formID','263489243196064');
  p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含貨物稅補貼 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
