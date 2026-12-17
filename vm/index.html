@@ -46,7 +46,7 @@ label{display:block;font-weight:900;margin:0 4px 4px}
 .hd .fr{display:block;background:#FFD400;color:#161616;border:3px solid #161616;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;font-weight:900;margin:10px 14px 0}.fn{text-align:center;font-size:15px;font-weight:700;margin:10px 0 0;opacity:.9}</style></head><body>
 <div class="hd"><h1>MG <em>自動販賣機</em></h1><p>選一台　帶回家</p><p class="fr">本販賣機並非下訂系統，僅為留下聯絡方式，所以不收任何費用。<br>實際價格以最終商談條件為準。</p></div>
 <div id="form">
-<h2><b>1</b>想要哪一台？<small style="font-size:13px;font-weight:700">價格已含舊換新</small></h2><div class="cars" id="cars"></div>
+<h2><b>1</b>想要哪一台？<small style="font-size:13px;font-weight:700">價格已含貨物稅補貼</small></h2><div class="cars" id="cars"></div>
 <div id="sec2" style="display:none"><h2><b>2</b><span id="h2t">這台的優惠</span></h2><div class="big" id="big"></div><div class="fixed" id="fixed"></div><div class="ofs" id="ofs"></div><div id="extra"></div>
 <input type="text" id="other" placeholder="其他想跟我們說的（選填）" style="margin-top:12px"></div>
 <h2><b>3</b>有舊車要汰舊換新嗎？</h2><div class="ofs"><button type="button" class="of old" id="oy"></button><button type="button" class="of old" id="on"></button></div><div id="oldf" style="display:none;margin-top:12px"><label for="oc">舊車廠牌、車款</label><input type="text" id="oc" placeholder="例如：Toyota Altis"><label for="oyr">舊車年份</label><input type="text" id="oyr" inputmode="numeric" maxlength="4" placeholder="例如：2015"></div>
@@ -69,13 +69,13 @@ var CARS=[
 ["B1","HS 1.5T 雋永典藏版","75.9 萬","b",four(["元大 70 萬 36 期 0 利率","低月付 80 萬 60 期 2.28%","TAC 低首付 83.9 萬 72 期 3.29%"],"1.2","","1.5")],
 ["B2","HS 1.5T 典藏 MAX 版","78.9 萬","b",four(["元大 70 萬 36 期 0 利率","低月付 80 萬 60 期 2.28%","TAC 低首付 86.9 萬 72 期 3.29%"],"1.2","","1.5",["限時免費升級精選套件（價值 5.2 萬）"])],
 ["B3","HS 2.0T 四驅版","89.9 萬","b",four(["元大 80 萬 36 期 0 利率","低月付 88 萬 72 期 2.28%","TAC 低首付 97.9 萬 72 期 3.29%"],"1.2","","1.6")],
-["C1","G50 PLUS 旗艦版","98.5 萬","o",{lab:"輕鬆入主，好禮多選一",o:[{t:"購車金或配件金 1.5 萬"},{t:"優惠貸款（再選一種方案）",s:["100 萬 40 期 1.99%","88 萬 72 期 2.28%","裕融 106.5 萬 72 期 3.29%"]},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}],fix:["另可加購 PREMIUM 套件 4.5 萬（市價 6 萬），由我們與您確認"]}],
-["C2","G50 PLUS 御席舒享版","105.5 萬","o",{lab:"輕鬆入主，好禮多選一",fix:["已含：前後排雙通風座椅＋PREMIUM 套件（市價 11 萬）"],o:[{t:"購車金或配件金 1 萬"},{t:"優惠貸款（再選一種方案）",s:["100 萬 40 期 1.99%","88 萬 72 期 2.28%","裕融 106.5 萬 72 期 3.29%"]},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}]}],
-["C3","HS PHEV 油電版","106.9 萬","b",four(["元大 90 萬 36 期 0 利率","低月付 100 萬 72 期 2.28%","TAC 低首付 114.9 萬 72 期 3.29%"],"1.6","","1.8",["升級 MG 專屬配備（價值 7.2 萬）"])]];
-var PH={"A1": "zs_white", "A2": "zs_red", "A3": "zs_blue", "B1": "hs_hero", "B2": "hs_black_f", "B3": "hs_white_f", "C1": "g50_c_black", "C2": "g50_c_blue", "C3": "hs_white_f"};
+["C1","HS PHEV 油電版","106.9 萬","b",four(["元大 90 萬 36 期 0 利率","低月付 100 萬 72 期 2.28%","TAC 低首付 114.9 萬 72 期 3.29%"],"1.6","","1.8",["升級 MG 專屬配備（價值 7.2 萬）"])],
+["C2","G50 PLUS 旗艦版","98.5 萬","o",{lab:"輕鬆入主，好禮多選一",o:[{t:"購車金或配件金 1.5 萬"},{t:"優惠貸款（再選一種方案）",s:["100 萬 40 期 1.99%","88 萬 72 期 2.28%","裕融 106.5 萬 72 期 3.29%"]},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}],fix:["另可加購 PREMIUM 套件 4.5 萬（市價 6 萬），由我們與您確認"]}],
+["C3","G50 PLUS 御席舒享版","105.5 萬","o",{lab:"輕鬆入主，好禮多選一",fix:["已含：前後排雙通風座椅＋PREMIUM 套件（市價 11 萬）"],o:[{t:"購車金或配件金 1 萬"},{t:"優惠貸款（再選一種方案）",s:["100 萬 40 期 1.99%","88 萬 72 期 2.28%","裕融 106.5 萬 72 期 3.29%"]},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}]}]];
+var PH={"A1": "zs_white", "A2": "zs_red", "A3": "zs_blue", "B1": "hs_hero", "B2": "hs_black_f", "B3": "hs_white_f", "C1": "hs_white_f", "C2": "g50_c_black", "C3": "g50_c_blue"};
 var car=null,pick=null,subpick=null,extraOn=false;
 var cw=document.getElementById('cars');
-CARS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='car '+c[3];b.innerHTML='<i>'+c[0]+'</i><span class="pl"><img src="img/'+PH[c[0]]+'.jpg" alt=""></span><span class="nm">'+c[1]+'</span><span class="pr">'+c[2]+'<small>含舊換新</small></span>';b.onclick=function(){car=c;pick=null;subpick=null;extraOn=false;[].forEach.call(cw.children,function(x){x.classList.remove('on')});b.classList.add('on');renderOffers();updOld()};cw.appendChild(b)});
+CARS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='car '+c[3];b.innerHTML='<i>'+c[0]+'</i><span class="pl"><img src="img/'+PH[c[0]]+'.jpg" alt=""></span><span class="nm">'+c[1]+'</span><span class="pr">'+c[2]+'<small>含貨物稅補貼</small></span>';b.onclick=function(){car=c;pick=null;subpick=null;extraOn=false;[].forEach.call(cw.children,function(x){x.classList.remove('on')});b.classList.add('on');renderOffers();updOld()};cw.appendChild(b)});
 function fx(t,s){var d=document.createElement('div');d.className='fx';d.innerHTML=t+(s?'<small>'+s+'</small>':'');return d}
 function renderOffers(){
  var cfg=car[4],fixed=document.getElementById('fixed'),ow=document.getElementById('ofs'),ex=document.getElementById('extra');
@@ -111,7 +111,7 @@ go.onclick=function(){
  var want=[];if(document.getElementById('tdrive').classList.contains('on'))want.push('試乘');if(document.getElementById('tsee').classList.contains('on'))want.push('賞車');if(want.length)ofs.push('想預約：'+want.join('、'));var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
  var p=new URLSearchParams();p.set('formID','263489243196064');
- p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含舊換新 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
+ p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含貨物稅補貼 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
  fetch('https://submit.jotform.com/submit/263489243196064',{method:'POST',mode:'no-cors',body:p}).then(function(){
   document.getElementById('form').style.display='none';document.getElementById('done').style.display='block';scrollTo(0,0)
  }).catch(function(){go.disabled=false;go.textContent='我選好了，出貨！';err.textContent='網路有點問題，請再按一次'})};
