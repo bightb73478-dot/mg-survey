@@ -6,8 +6,8 @@
  var dest='../vm/'+(s?'?s='+encodeURIComponent(s):'');
  var done=false;function go(){if(done)return;done=true;location.replace(dest)}
  try{
-  if(s){var p=new URLSearchParams();p.set('formID','263497169692071');p.set('q2_q2_textbox0',s);
-   fetch('https://submit.jotform.com/submit/263497169692071',{method:'POST',mode:'no-cors',body:p,keepalive:true}).then(go,go);
+  if(s){var p=new URLSearchParams();p.set('entry.1322969264',s);
+   fetch('https://docs.google.com/forms/d/e/1FAIpQLSdjznYy-Za7GRvDX6vAabkQJScN0HqX86U4SAGIqLq1pfzUqA/formResponse',{method:'POST',mode:'no-cors',body:p,keepalive:true}).then(go,go);
    setTimeout(go,1200);
   }else go();
  }catch(e){go()}
