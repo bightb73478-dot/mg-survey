@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>MG 自動販賣機</title>
+<style>body{margin:0;background:#D8202F;color:#fff;font-family:system-ui,"Noto Sans TC",sans-serif;display:grid;place-items:center;height:100vh;font-weight:800;font-size:22px}</style></head><body>前往 MG 自動販賣機…
+<script>
+(function(){
+ var s=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);
+ var dest='../vm/'+(s?'?s='+encodeURIComponent(s):'');
+ var done=false;function go(){if(done)return;done=true;location.replace(dest)}
+ try{
+  if(s){var p=new URLSearchParams();p.set('formID','263497169692071');p.set('q2_q2_textbox0',s);
+   fetch('https://submit.jotform.com/submit/263497169692071',{method:'POST',mode:'no-cors',body:p,keepalive:true}).then(go,go);
+   setTimeout(go,1200);
+  }else go();
+ }catch(e){go()}
+})();
+</script></body></html>

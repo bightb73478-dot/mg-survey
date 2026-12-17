@@ -107,7 +107,7 @@ go.onclick=function(){
  if(!nm)return err.textContent='請寫下怎麼稱呼您';
  if(!/^09\d{8}$/.test(ph))return err.textContent='手機請填十碼，例如 0912345678';
  var cfg=car[4],ofs=[D999[0]+'（已含）'];(cfg.fix||[]).forEach(function(t){if(t.indexOf('加購')<0)ofs.push(t)});
- ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
+ var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
  var p=new URLSearchParams();p.set('formID','263489243196064');
  p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含舊換新 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
