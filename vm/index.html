@@ -21,7 +21,7 @@ h2 b{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle 
 .pl img{max-height:78px;max-width:94%;width:auto;height:auto}
 .nm{font-size:14px;font-weight:900;line-height:1.15}
 .pr{display:flex;align-items:baseline;justify-content:center;gap:4px;background:#E4002B;color:#fff;border:3px solid #161616;border-radius:10px;font-size:19px;font-weight:900;padding:1px 4px}
-.pr small{display:none}
+.pr{flex-wrap:wrap}.pr small{display:inline-block;background:#161616;color:#fff!important;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:900;margin-top:2px}
 .y .pr{background:#E4002B}.b .pr,.o .pr{background:#FFD100;color:#161616}.b .pr small,.o .pr small{color:#161616}
 .old{display:flex;align-items:center;justify-content:space-between;gap:10px}.old b{font-size:30px;color:#E4002B;line-height:1;white-space:nowrap}.old b i{font-style:normal;font-size:16px}.old span{flex:1}
 .big{background:#fff;border:5px solid #161616;border-radius:16px;box-shadow:0 7px 0 #161616;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
@@ -43,8 +43,8 @@ label{display:block;font-weight:900;margin:0 4px 4px}
 .err{color:var(--red);font-weight:900;margin:10px 4px 0;min-height:22px}
 .done{display:none;background:#fff;border:5px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 var(--ink);padding:34px 20px;text-align:center;margin-top:22px}
 .done h2{justify-content:center;font-size:30px;margin:0 0 10px}.done p{font-size:18px;font-weight:700;line-height:1.6}
-</style></head><body>
-<div class="hd"><h1>MG <em>自動販賣機</em></h1><p>選一台　帶回家</p></div>
+.hd .fr{display:block;background:#FFD400;color:#161616;border:3px solid #161616;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;font-weight:900;margin:10px 14px 0}.fn{text-align:center;font-size:15px;font-weight:700;margin:10px 0 0;opacity:.9}</style></head><body>
+<div class="hd"><h1>MG <em>自動販賣機</em></h1><p>選一台　帶回家</p><p class="fr">本販賣機並非下訂系統，僅為留下聯絡方式，所以不收任何費用。<br>實際價格以最終商談條件為準。</p></div>
 <div id="form">
 <h2><b>1</b>想要哪一台？<small style="font-size:13px;font-weight:700">價格已含舊換新</small></h2><div class="cars" id="cars"></div>
 <div id="sec2" style="display:none"><h2><b>2</b><span id="h2t">這台的優惠</span></h2><div class="big" id="big"></div><div class="fixed" id="fixed"></div><div class="ofs" id="ofs"></div><div id="extra"></div>
@@ -53,10 +53,11 @@ label{display:block;font-weight:900;margin:0 4px 4px}
 <h2><b>4</b>怎麼稱呼您？</h2>
 <label for="nm">稱呼</label><input type="text" id="nm" autocomplete="name" placeholder="例如：王先生">
 <label for="ph">手機（十碼）</label><input type="tel" id="ph" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="09xxxxxxxx">
+<h2><b>5</b>想看車或試乘嗎？<small style="font-size:13px;font-weight:700">可複選，選填</small></h2><div class="ofs"><button type="button" class="of tg" id="tdrive">想預約試乘</button><button type="button" class="of tg" id="tsee">想到店賞車</button></div>
 <div class="err" id="err"></div>
-<button class="go" id="go">我已確認完畢，按下去，由我們與您聯絡</button>
+<button class="go" id="go">我選好了，出貨！</button><p class="fn">此按鈕僅為留下聯絡方式，不收任何費用。按下後將有專人與您聯繫。</p>
 </div>
-<div class="done" id="done"><h2>收到了！</h2><p>我們會認真看過，<br>再主動聯絡您。</p></div>
+<div class="done" id="done"><h2>收到了！</h2><p>我們會認真看過，<br>由專人主動與您聯繫。<br>全程免費，不用付款。</p></div>
 <script>
 var D999=["全車隔熱紙＋行車記錄器 999 元","商家特約價，一定有"];
 function L(a,b,c){return {t:"貸款",s:[a,b,c]}}
@@ -95,7 +96,7 @@ var old=null;function fmt(n){return (Math.round(n*10)/10).toFixed(1)}
 function updOld(){var p=car?parseFloat(car[2]):null;document.getElementById('oy').innerHTML='<span>有舊車，我要汰舊換新<small>貨物稅補貼合計 10 萬</small></span><b>'+(p?fmt(p)+'<i> 萬</i>':'')+'</b>';document.getElementById('on').innerHTML='<span>沒有舊車，直接買新車<small>只有新購補貼 5 萬，要加 5 萬</small></span><b>'+(p?fmt(p+5)+'<i> 萬</i>':'')+'</b>'}
 updOld();function setOld(v){old=v;document.getElementById('oy').classList.toggle('on',v===1);document.getElementById('on').classList.toggle('on',v===0);document.getElementById('oldf').style.display=v===1?'block':'none'}
 document.getElementById('oy').onclick=function(){setOld(1)};document.getElementById('on').onclick=function(){setOld(0)};
-var go=document.getElementById('go'),err=document.getElementById('err');
+['tdrive','tsee'].forEach(function(i){var e=document.getElementById(i);e.onclick=function(){e.classList.toggle('on')}});var go=document.getElementById('go'),err=document.getElementById('err');
 go.onclick=function(){
  var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.replace(/\s|-/g,''),ot=document.getElementById('other').value.trim();
  if(!car)return err.textContent='請先選一台車';
@@ -107,11 +108,11 @@ go.onclick=function(){
  if(!nm)return err.textContent='請寫下怎麼稱呼您';
  if(!/^09\d{8}$/.test(ph))return err.textContent='手機請填十碼，例如 0912345678';
  var cfg=car[4],ofs=[D999[0]+'（已含）'];(cfg.fix||[]).forEach(function(t){if(t.indexOf('加購')<0)ofs.push(t)});
- var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
+ var want=[];if(document.getElementById('tdrive').classList.contains('on'))want.push('試乘');if(document.getElementById('tsee').classList.contains('on'))want.push('賞車');if(want.length)ofs.push('想預約：'+want.join('、'));var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
  var p=new URLSearchParams();p.set('formID','263489243196064');
  p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含舊換新 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
  fetch('https://submit.jotform.com/submit/263489243196064',{method:'POST',mode:'no-cors',body:p}).then(function(){
   document.getElementById('form').style.display='none';document.getElementById('done').style.display='block';scrollTo(0,0)
- }).catch(function(){go.disabled=false;go.textContent='送出願望';err.textContent='網路有點問題，請再按一次'})};
+ }).catch(function(){go.disabled=false;go.textContent='我選好了，出貨！';err.textContent='網路有點問題，請再按一次'})};
 </script></body></html>
