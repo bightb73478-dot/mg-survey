@@ -66,13 +66,12 @@ function zs(n){return {lab:"輕鬆入主，好禮多選一",o:[{t:"伊萊克斯�
 function four(l,gm,ge,hk,fix){var o=[{t:"低利率、零利率或零頭款方案"}].concat(NF([gm,hk]).slice(0,1),[{t:"第五年延長保固（價值 "+hk+" 萬）"},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}]);return {lab:"輕鬆入主，好禮多選一",o:o,fix:fix||[]}}
 var CARS=[
 ["A1","ZS 玩家版","59.9 萬","y",zs("67.9")],["A2","ZS 玩美版","62.9 萬","y",zs("70.9")],["A3","ZS 玩美 Cool 版","64.9 萬","y",zs("72.9")],
-["B1","HS 1.5T 雋永典藏版","75.9 萬","b",four(["元大 70 萬 36 期 0 利率","低月付 80 萬 60 期 2.28%","TAC 低首付 83.9 萬 72 期 3.29%"],"1.2","","1.5")],
-["B2","HS 1.5T 典藏 MAX 版","78.9 萬","b",four(["元大 70 萬 36 期 0 利率","低月付 80 萬 60 期 2.28%","TAC 低首付 86.9 萬 72 期 3.29%"],"1.2","","1.5",["限時免費升級精選套件（價值 5.2 萬）"])],
-["B3","HS 2.0T 四驅版","89.9 萬","b",four(["元大 80 萬 36 期 0 利率","低月付 88 萬 72 期 2.28%","TAC 低首付 97.9 萬 72 期 3.29%"],"1.2","","1.6")],
-["C1","HS PHEV 油電版","106.9 萬","b",four(["元大 90 萬 36 期 0 利率","低月付 100 萬 72 期 2.28%","TAC 低首付 114.9 萬 72 期 3.29%"],"1.6","","1.8",["升級 MG 專屬配備（價值 7.2 萬）"])],
-["C2","G50 PLUS 旗艦版","98.5 萬","o",{lab:"輕鬆入主，好禮多選一",o:[{t:"購車金或配件金 1.5 萬"},{t:"低利率、零利率或零頭款方案"},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}],fix:["另可加購 PREMIUM 套件 4.5 萬（市價 6 萬），由我們與您確認"]}],
-["C3","G50 PLUS 御席舒享版","105.5 萬","o",{lab:"輕鬆入主，好禮多選一",fix:["已含：前後排雙通風座椅＋PREMIUM 套件（市價 11 萬）"],o:[{t:"購車金或配件金 1 萬"},{t:"低利率、零利率或零頭款方案"},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}]}]];
-var PH={"A1": "zs_white", "A2": "zs_red", "A3": "zs_blue", "B1": "hs_hero", "B2": "hs_black_f", "B3": "hs_white_f", "C1": "hs_white_f", "C2": "g50_c_black", "C3": "g50_c_blue"};
+["B1","HS 1.5T 典藏 MAX 版","78.9 萬","b",four(["元大 70 萬 36 期 0 利率","低月付 80 萬 60 期 2.28%","TAC 低首付 86.9 萬 72 期 3.29%"],"1.2","","1.5",["限時免費升級精選套件（價值 5.2 萬）"])],
+["B2","HS 2.0T 四驅版","89.9 萬","b",four(["元大 80 萬 36 期 0 利率","低月付 88 萬 72 期 2.28%","TAC 低首付 97.9 萬 72 期 3.29%"],"1.2","","1.6")],
+["B3","HS PHEV 油電版","106.9 萬","b",four(["元大 90 萬 36 期 0 利率","低月付 100 萬 72 期 2.28%","TAC 低首付 114.9 萬 72 期 3.29%"],"1.6","","1.8",["升級 MG 專屬配備（價值 7.2 萬）"])],
+["C1","G50 PLUS 旗艦版","98.5 萬","o",{lab:"輕鬆入主，好禮多選一",o:[{t:"購車金或配件金 1.5 萬"},{t:"低利率、零利率或零頭款方案"},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}],fix:["另可加購 PREMIUM 套件 4.5 萬（市價 6 萬），由我們與您確認"]}],
+["C2","G50 PLUS 御席舒享版","105.5 萬","o",{lab:"輕鬆入主，好禮多選一",fix:["已含：前後排雙通風座椅＋PREMIUM 套件（市價 11 萬）"],o:[{t:"購車金或配件金 1 萬"},{t:"低利率、零利率或零頭款方案"},{t:"伊萊克斯掃拖機器人（市價 2.19 萬）"}]}]];
+var PH={"A1": "zs_white", "A2": "zs_red", "A3": "zs_blue", "B1": "hs_black_f", "B2": "hs_white_f", "B3": "hs_white_f", "C1": "g50_c_black", "C2": "g50_c_blue"};
 var car=null,pick=null,subpick=null,extraOn=false;
 var cw=document.getElementById('cars');
 CARS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='car '+c[3];b.innerHTML='<i>'+c[0]+'</i><span class="pl"><img src="img/'+PH[c[0]]+'.jpg" alt=""></span><span class="nm">'+c[1]+'</span><span class="pr">'+c[2]+'<small>含貨物稅補貼</small></span>';b.onclick=function(){car=c;pick=null;subpick=null;extraOn=false;[].forEach.call(cw.children,function(x){x.classList.remove('on')});b.classList.add('on');renderOffers();updOld()};cw.appendChild(b)});
