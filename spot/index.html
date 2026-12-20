@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大家來找碴：看車的人</title>
+<meta name="claude:search" content="大家來找碴小遊戲。上下或左右兩張展間看車的照片，其中有 6 處不一樣，點擊找出來，附計時、提示與通關畫面。類似 spot the difference。">
+<style>
+:root{--red:#c8102e;--bg:#14161a;--card:#1f2329;--tx:#f3f4f6;--mu:#9aa3af;--ok:#22c55e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif}
+</style>
+</head>
+<body>
+<style>
+.hud{position:sticky;top:0;z-index:20;background:rgba(20,22,26,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--red);padding:8px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.hud h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.hud h1 b{color:var(--red)}
+.stat{display:flex;gap:8px;align-items:center}
+.pill{background:var(--card);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:flex;gap:5px;padding:0 4px}
+.dot{width:14px;height:14px;border-radius:50%;background:#3b414b;border:2px solid #3b414b;transition:.25s}
+.dot.on{background:var(--ok);border-color:var(--ok);box-shadow:0 0 8px var(--ok)}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--red);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.btn:disabled{opacity:.35}
+.btn.ghost{background:var(--card);color:var(--tx)}
+</style>
+<div class="hud">
+  <h1>大家來找<b>碴</b></h1>
+  <div class="dots" id="dots"></div>
+  <div class="stat">
+    <span class="pill" id="time">⏱ 00:00</span>
+    <button class="btn" id="hint">💡 <span id="hl">3</span></button>
+  </div>
+</div>
+
+<style>
+.tip{text-align:center;color:var(--mu);font-size:14px;margin:12px 12px 4px}
+.boards{display:grid;grid-template-columns:1fr;gap:14px;max-width:1100px;margin:0 auto;padding:10px 12px 20px}
+@media (min-width:820px){.boards{grid-template-columns:1fr 1fr}}
+.board{position:relative;background:var(--card);border-radius:14px;overflow:hidden}
+.tag{position:absolute;left:10px;top:10px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.board img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.hit{position:absolute;inset:0;touch-action:manipulation;cursor:crosshair}
+.ring{position:absolute;border:4px solid var(--ok);border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 14px var(--ok);pointer-events:none;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+.ring.hintring{border-color:#facc15;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 18px #facc15;animation:pulse .6s ease-in-out 4}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.55}}
+.miss{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;color:#fff;background:rgba(220,38,38,.9);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;animation:fade .7s forwards}
+@keyframes fade{to{opacity:0;transform:scale(1.4)}}
+</style>
+<div class="tip">兩張照片有 <b style="color:var(--red)">6</b> 處不一樣，直接點出來</div>
+<div class="boards">
+  <div class="board" id="b1"><span class="tag">原圖</span><img src="a.jpg" alt="原圖：看車的人" draggable="false"><div class="hit" data-side="1"></div></div>
+  <div class="board" id="b2"><span class="tag">找碴圖</span><img src="b.jpg" alt="找碴圖" draggable="false"><div class="hit" data-side="2"></div></div>
+</div>
+
+<style>
+.win{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;place-items:center;padding:16px}
+.win.show{display:grid}
+.panel{background:var(--card);border-radius:20px;padding:26px 22px;max-width:380px;width:100%;text-align:center;border-top:6px solid var(--red)}
+.panel .big{font-size:56px;line-height:1}
+.panel h2{margin:8px 0 4px;font-size:24px}
+.panel .t{font-size:34px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.panel p{color:var(--mu);margin:6px 0 16px;font-size:14px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.contact{max-width:1100px;margin:0 auto;padding:6px 12px 40px;text-align:center;color:var(--mu);font-size:13px;line-height:1.7}
+.contact b{color:var(--tx)}
+.contact a{color:#fff;text-decoration:none}
+.contact .row{margin-top:8px}
+.contact .btn{display:inline-block;text-decoration:none}
+</style>
+<div class="win" id="win">
+  <div class="panel">
+    <div class="big">🎉</div>
+    <h2>全部找到了！</h2>
+    <div class="t" id="wt">00:00</div>
+    <p id="wm"></p>
+    <div class="row"><button class="btn" id="again">再玩一次</button><button class="btn ghost" id="close">看答案</button></div>
+  </div>
+</div>
+
+<div class="contact">
+  <div><b>馮昱</b>｜順怡 MG 汽車 潭子所 銷售顧問</div>
+  <div>台中市潭子區中山路一段420號</div>
+  <div class="row">
+    <a class="btn ghost" href="tel:0970016200">📞 0970016200</a>
+    <a class="btn" href="https://line.me/ti/p/QrZBX3_JUj" target="_blank" rel="noopener">加 LINE</a>
+  </div>
+</div>
+
+<script>
+// 差異區域（以照片寬 959、高 1705 換算成比例）
+const W=959,H=1705;
+const D=[[466,189,122,55],[172,355,170,92],[212,570,200,152],[262,708,200,260],[852,787,107,111],[165,170,52,36]]
+  .map(([x,y,w,h])=>({x:x/W,y:y/H,w:w/W,h:h/H,found:false}));
+const total=D.length;
+let found=new Set(),elapsed=0,t0=Date.now(),timer=null,hints=3,done=false;
+
+const $=id=>document.getElementById(id);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const dots=$('dots');
+for(let i=0;i<total;i++){const d=document.createElement('i');d.className='dot';dots.appendChild(d)}
+
+function ringEl(r,cls){
+  const e=document.createElement('div');
+  e.className='ring'+(cls?' '+cls:'');
+  const pad=0.012;
+  e.style.left=(r.x*100-1.2)+'%';e.style.top=(r.y*100-0.7)+'%';
+  e.style.width=(r.w*100+2.4)+'%';e.style.height=(r.h*100+1.4)+'%';
+  return e;
+}
+function mark(i){
+  for(const id of ['b1','b2']) $(id).appendChild(ringEl(D[i]));
+  dots.children[found.size-1].classList.add('on');
+}
+function render(){
+  $('time').textContent='⏱ '+fmt(elapsed);
+  $('hl').textContent=hints;
+  $('hint').disabled=hints<=0||done;
+}
+function tick(){ if(!done){elapsed=Math.floor((Date.now()-t0)/1000);render();save();} }
+function start(){ clearInterval(timer); t0=Date.now()-elapsed*1000; timer=setInterval(tick,500); render(); }
+
+function hit(e){
+  if(done) return;
+  const box=e.currentTarget.getBoundingClientRect();
+  const nx=(e.clientX-box.left)/box.width, ny=(e.clientY-box.top)/box.height;
+  const m=0.015; // 容錯
+  const i=D.findIndex((r,k)=>!found.has(k)&&nx>=r.x-m&&nx<=r.x+r.w+m&&ny>=r.y-m*0.56&&ny<=r.y+r.h+m*0.56);
+  if(i>=0){ found.add(i); mark(i); save(); if(found.size===total) win(); }
+  else if(!D.some((r,k)=>found.has(k)&&nx>=r.x&&nx<=r.x+r.w&&ny>=r.y&&ny<=r.y+r.h)){
+    const x=document.createElement('div');x.className='miss';x.textContent='✕';
+    x.style.left=(nx*100)+'%';x.style.top=(ny*100)+'%';
+    e.currentTarget.parentNode.appendChild(x);setTimeout(()=>x.remove(),700);
+  }
+}
+document.querySelectorAll('.hit').forEach(h=>h.addEventListener('click',hit));
+
+$('hint').addEventListener('click',()=>{
+  if(hints<=0||done) return;
+  const i=D.findIndex((_,k)=>!found.has(k)); if(i<0) return;
+  hints--; render(); save();
+  const rs=['b1','b2'].map(id=>{const r=ringEl(D[i],'hintring');$(id).appendChild(r);return r});
+  setTimeout(()=>rs.forEach(r=>r.remove()),2600);
+});
+
+function win(){
+  done=true; clearInterval(timer);
+  $('wt').textContent=fmt(elapsed);
+  const used=3-hints;
+  $('wm').textContent=elapsed<30?'眼力超強！':elapsed<75?'觀察力很棒！':'慢慢看，一樣找得到！';
+  if(used) $('wm').textContent+='（用了 '+used+' 次提示）';
+  setTimeout(()=>$('win').classList.add('show'),500);
+  render();
+}
+function reset(){
+  found=new Set();elapsed=0;hints=3;done=false;
+  document.querySelectorAll('.ring,.miss').forEach(e=>e.remove());
+  [...dots.children].forEach(d=>d.classList.remove('on'));
+  $('win').classList.remove('show');
+  start();save();
+}
+$('again').addEventListener('click',reset);
+$('close').addEventListener('click',()=>$('win').classList.remove('show'));
+
+function save(){ try{ window.claude?.hot?.snapshot(()=>({f:[...found],e:elapsed,h:hints,d:done})) }catch(_){} }
+function boot(s){
+  if(s&&Array.isArray(s.f)){
+    elapsed=s.e|0;hints=s.h??3;
+    s.f.forEach(i=>{found.add(i);mark(i)});
+    if(s.d||found.size===total){done=true;render();return}
+  }
+  start();
+}
+if(window.claude?.hot?.ready) window.claude.hot.ready(d=>boot(d)); else boot(null);
+</script>
+</body>
+</html>
