@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>我的專屬 QR</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff7e0;color:#161616;font:800 17px/1.4 system-ui,"Noto Sans TC",sans-serif;padding:18px 16px 40px;max-width:520px;margin:auto}h1{font-size:28px;margin:6px 0 4px}h1 em{color:#d61f26;font-style:normal}.s{font-size:14px;color:#666;font-weight:600}
+.c{background:#fff;border:3px solid #161616;border-radius:16px;padding:14px;margin-top:14px}label{display:block;font-size:14px;color:#666;margin:8px 0 4px}input{width:100%;font:inherit;border:2px solid #161616;border-radius:10px;padding:11px}
+button{width:100%;margin-top:12px;font:inherit;background:#d61f26;color:#fff;border:0;border-radius:12px;padding:13px;min-height:46px}#o{display:none;text-align:center}#q{display:inline-block;background:#fff;padding:10px;border-radius:12px;margin:8px 0}.u{word-break:break-all;font-size:12px;color:#666;font-weight:600}.b{background:#ffd400;border-radius:12px;padding:8px;font-size:22px;margin-bottom:6px}
+.h{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.h b{flex:1;text-align:left}.h button{width:auto;margin:0;padding:6px 12px;min-height:36px;background:#161616}</style></head><body>
+<h1>我的<em>專屬 QR</em></h1><div class="s">輸入代號，產生屬於你的 QR。客人掃了，會記在這個代號上。</div>
+<div class="c"><label>業務代號（英文或數字，例如你名字縮寫）</label><input id="a" maxlength="8" placeholder="例 FY"><label>商家／位置編號（例如 01、桌上、粉專）</label><input id="b" maxlength="8" placeholder="例 01"><button id="go">產生 QR</button></div>
+<div class="c" id="o"><div class="b" id="cd"></div><div id="q"></div><div class="u" id="ul"></div><div class="s" style="margin-top:6px">長按 QR 存圖，或截圖使用</div></div>
+<div class="c" id="hc" style="display:none"><div class="s">這支手機做過的 QR</div><div id="hl"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>var BASE="https://bightb73478-dot.github.io/mg-survey/go/?s=",$=function(i){return document.getElementById(i)};
+function clean(s){return s.replace(/[^A-Za-z0-9_-]/g,"").toUpperCase()}
+function show(c){$("cd").textContent="編號 "+c;$("ul").textContent=BASE+c;$("q").innerHTML="";new QRCode($("q"),{text:BASE+c,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});$("o").style.display="block";$("o").scrollIntoView({behavior:"smooth"})}
+function hist(){var h=[];try{h=JSON.parse(localStorage.getItem("qrh")||"[]")}catch(e){}return h}
+function draw(){var h=hist();$("hc").style.display=h.length?"block":"none";$("hl").innerHTML="";h.forEach(function(c){var d=document.createElement("div");d.className="h";var b=document.createElement("b");b.textContent=c;var x=document.createElement("button");x.textContent="看 QR";x.onclick=function(){show(c)};d.appendChild(b);d.appendChild(x);$("hl").appendChild(d)})}
+$("go").onclick=function(){var a=clean($("a").value),b=clean($("b").value);if(!a||!b){$("go").textContent="兩格都要填";setTimeout(function(){$("go").textContent="產生 QR"},1500);return}
+var c=a+"-"+b;show(c);var h=hist().filter(function(x){return x!=c});h.unshift(c);try{localStorage.setItem("qrh",JSON.stringify(h.slice(0,20)))}catch(e){}draw()};
+draw();</script></body></html>
