@@ -109,9 +109,8 @@ go.onclick=function(){
  var cfg=car[4],ofs=[D999[0]+'（已含）'];(cfg.fix||[]).forEach(function(t){if(t.indexOf('加購')<0)ofs.push(t)});
  var want=[];if(document.getElementById('tdrive').classList.contains('on'))want.push('試乘');if(document.getElementById('tsee').classList.contains('on'))want.push('賞車');if(want.length)ofs.push('想預約：'+want.join('、'));if(document.getElementById('tquote').classList.contains('on'))ofs.push('想了解報價');var SRC=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);if(SRC)ofs.push('來源店家：'+SRC);ofs.push(cfg.lab+'：'+pick.t+(subpick?'：'+subpick:''));ofs.push(old===1?'舊換新：有（'+oc+'，'+oyr+' 年），補貼合計 10 萬':'舊換新：沒有舊車，補貼 5 萬');if(ot)ofs.push('其他：'+ot);
  err.textContent='';go.disabled=true;go.textContent='送出中…';
- var p=new URLSearchParams();p.set('formID','263489243196064');
- p.set('q2_q2_textbox0',nm);p.set('q3_q3_textbox1',ph);p.set('q4_q4_textbox2',car[0]+' '+car[1]+'（含貨物稅補貼 '+car[2]+'）');p.set('q5_q5_textbox3',ofs.join('、'));
- fetch('https://submit.jotform.com/submit/263489243196064',{method:'POST',mode:'no-cors',body:p}).then(function(){
+ var p=new URLSearchParams({'entry.577627943':'自動販賣機'+(SRC?'（'+SRC+'）':''),'entry.208126389':nm,'entry.404886570':ph,'entry.954930057':want.length?'預約'+want.join('、'):'了解報價','entry.129405648':'車款：'+car[0]+' '+car[1]+'\n'+ofs.join('、')});
+ fetch('https://docs.google.com/forms/d/e/1FAIpQLSf-XG5JNd0GG5d3TLB0YdsNE-UEkB_VqFieb0m34dk5VJENYA/formResponse',{method:'POST',mode:'no-cors',body:p}).then(function(){
   document.getElementById('form').style.display='none';document.getElementById('done').style.display='block';scrollTo(0,0)
  }).catch(function(){go.disabled=false;go.textContent='我選好了，出貨！';err.textContent='網路有點問題，請再按一次'})};
 </script></body></html>

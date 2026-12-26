@@ -288,14 +288,8 @@ window.R_confirm=function(st,box,i){
  var err=h('p',{class:'err'});box.appendChild(err);
  var nb=btn('把願望送出去',function(){
   nb.disabled=true;nb.textContent='送出中…';err.textContent='';
-  var a=S.a,b=new URLSearchParams();
-  b.set('formID',FORM);
-  b.set('q2_q2_textbox0',a.name);b.set('q3_q3_textbox1',a.phone);b.set('q4_q4_textbox2',a.county);b.set('q5_q5_textbox3',a.dist);
-  b.set('q6_q6_textbox4',a.car);b.set('q7_q7_textbox5',a.pay);b.set('q8_q8_textarea6',a.offer||'');
-  b.set('q9_q9_textbox7',a.down||'');b.set('q10_q10_textbox8',a.month||'');b.set('q11_q11_textbox9',a.total?a.total+' 萬元':'');
-  b.set('q12_q12_textarea10',oldText(a));b.set('q13_q13_textarea11',a.acc||'');
-  b.set('q14_q14_textarea12',a.ins==='其他規劃'?'其他規劃：'+(a.insx||''):a.ins);b.set('q15_q15_textbox13',a.seen||'');
-  fetch('https://submit.jotform.com/submit/'+FORM,{method:'POST',mode:'no-cors',body:b}).then(function(){
+  var a=S.a,b=new URLSearchParams({'entry.577627943':'價格許願池','entry.208126389':a.name,'entry.404886570':a.phone,'entry.954930057':'希望價格／請回覆報價','entry.129405648':summary(a).map(function(r){return r[0]+'：'+r[1]}).join('\n')});
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSf-XG5JNd0GG5d3TLB0YdsNE-UEkB_VqFieb0m34dk5VJENYA/formResponse',{method:'POST',mode:'no-cors',body:b}).then(function(){
    try{localStorage.removeItem(KEY)}catch(e){}
    S={a:{},cur:'done'};render();window.scrollTo(0,0);
   }).catch(function(){nb.disabled=false;nb.textContent='把願望送出去';err.textContent='送出失敗，請確認網路後再按一次。您填的內容還在。'});
