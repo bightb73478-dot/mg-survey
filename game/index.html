@@ -82,12 +82,12 @@ function confetti(){const w=document.createElement('div');w.className='cf';for(l
 const app=document.getElementById('app');
 const el=(h)=>h;
 function go(n){const up=n>S.step;S.step=n;render();scrollTo(0,0);if(n===7&&up){sfx('win');confetti()}else sfx(up?'next':'back')}
-function pick(k){if(S.car!==k){S.car=k;S.trim=0;S.col=0;S.ax=[];S.pkg=false;S.plan=null}}
+function pick(k){if(S.car!==k){S.car=k;S.tp=false;S.trim=0;S.col=0;S.ax=[];S.pkg=false;S.plan=null}}
 function hero(){return `<img class="hero" src="${car().img(car().col[S.col][0])}" alt="${car().n}">`}
-function ready(){return [1,!!S.car,1,1,!!S.plan,!!S.ins,!!S.date,1][S.step]}
+function ready(){return [1,!!S.car&&!!S.tp,1,1,!!S.plan,!!S.ins,!!S.date,1][S.step]}
 function body(){
  const s=S.step;
- if(s===1)return '<h2>選車款</h2>'+Object.entries(CARS).filter(([k])=>!S.car||S.car===k).map(([k,c])=>`<button class="card ${S.car===k?'on':''}" data-a="car" data-v="${k}"><img class="hero" src="${c.img(c.col[0][0])}" alt="${c.n}"><div class="row"><b>${c.n}</b><span>${c.trim[0][1]/10000} 萬起</span></div></button>`).join('')+(S.car?'<button class="card" data-a="change" style="text-align:center">↩ 換車款</button><h2>選車型</h2>'+car().trim.map((t,i)=>`<button class="card ${S.trim===i?'on':''}" data-a="trim" data-v="${i}"><div class="row"><span>${t[0]}</span><b>${t[1]/10000} 萬</b></div></button>`).join(''):'');
+ if(s===1)return '<h2>選車款</h2>'+Object.entries(CARS).filter(([k])=>!S.car||S.car===k).map(([k,c])=>`<button class="card ${S.car===k?'on':''}" data-a="car" data-v="${k}"><img class="hero" src="${c.img(c.col[0][0])}" alt="${c.n}"><div class="row"><b>${c.n}</b><span>${c.trim[0][1]/10000} 萬起</span></div></button>`).join('')+(S.car?'<button class="card" data-a="change" style="text-align:center">↩ 換車款</button><h2>選車型</h2>'+car().trim.map((t,i)=>S.tp&&S.trim!==i?'':`<button class="card ${S.tp&&S.trim===i?'on':''}" data-a="trim" data-v="${i}"><div class="row"><span>${t[0]}</span><b>${t[1]/10000} 萬</b></div></button>`).join('')+(S.tp?'<button class="card" data-a="retrim" style="text-align:center">↩ 換車型</button>':''):'');
  if(s===2)return '<h2>選顏色</h2>'+hero()+`<div class="sw">${car().col.map((c,i)=>`<button class="${S.col===i?'on':''}" style="background:${c[2]}" data-a="col" data-v="${i}" aria-label="${c[1]}"></button>`).join('')}</div><div class="big">${car().col[S.col][1]}</div>`;
  if(s===3){const inc=included();return '<h2>選配件</h2>'+(inc?`<div class="blk">🎁 ${inc}</div>`:'')+(S.car==='g50'&&S.trim===0?`<button class="card ${S.pkg?'on':''}" data-a="pkg"><div class="row"><span>✨ 加購 PREMIUM 套件（9 項）</span><b>$45,000</b></div></button>`:'')+'<div class="grid">'+ACC[S.car].map(a=>{const id=a[2]+a[0];return `<button class="card ${S.ax.includes(id)?'on':''}" data-a="ax" data-v="${id}"><img src="${a[2]}" alt="" loading="lazy">${a[0]}<b>$${$(a[1])}${a[3]?' 起':''}</b></button>`}).join('')+'</div>'}
  if(s===4)return '<h2>選方案（擇一）</h2>'+plans().map(p=>`<button class="card ${S.plan===p.k?'on':''}" data-a="plan" data-v="${p.k}">${p.k==='bot'?'<img class="hero" src="robot.jpg" alt="伊萊克斯掃拖機器人" style="max-height:220px;object-fit:contain">':''}<div class="row"><span class="ic">${p.i}</span><span class="grow"><b>${p.t}</b><br><span class="sm">${p.s}</span></span>${p.loan?`<span style="text-align:right"><span class="sm">月付約</span><br><b style="color:var(--w)">$${$(monthly(p))}</b></span>`:''}</div></button>`).join('');
@@ -115,11 +115,11 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  audio();
  if(a==='car'||a==='quick')horn();else if(['trim','col','ins','num'].includes(a))sfx('tap');else if(['ax','plan','pkg'].includes(a))sfx('coin');
  if(a==='start')return go(1);if(a==='quick'){pick(v);return go(1)}if(a==='back')return go(S.step-1);
- if(a==='jump'){let n=+v;if(n>1&&!S.car)n=1;else if(n===7&&!S.plan)n=4;else if(n===7&&!S.ins)n=5;return go(n)}if(a==='next')return go(S.step+1);if(a==='again'){S.car=null;S.plan=S.ins=null;S.ax=[];return go(0)}
+ if(a==='jump'){let n=+v;if(n>1&&!(S.car&&S.tp))n=1;else if(n===7&&!S.plan)n=4;else if(n===7&&!S.ins)n=5;return go(n)}if(a==='next')return go(S.step+1);if(a==='again'){S.car=null;S.plan=S.ins=null;S.ax=[];return go(0)}
  if(a==='send'){const o=document.getElementById('out');if(!S.name.trim()||S.tel.replace(/\D/g,'').length<8){o.innerHTML='<p style="color:#a00;margin-top:8px">請先填姓名和電話</p>';sfx('no');return}
   sfx('win');confetti();
   const t=quote();o.innerHTML=`<p style="margin:10px 0 6px">已複製後，到 LINE 貼上送出：</p><textarea readonly>${esc(t)}</textarea><a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://line.me/ti/p/QrZBX3_JUj" target="_blank" rel="noopener">開啟 LINE</a>`;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(_){}return}
- if(a==='car')pick(v);if(a==='change'){S.car=null;S.plan=null;S.ax=[];S.pkg=false;sfx('back')}if(a==='trim'){S.trim=+v;S.plan=null;S.pkg=false}if(a==='col')S.col=+v;if(a==='plan')S.plan=v;if(a==='ins')S.ins=v;if(a==='pkg')S.pkg=!S.pkg;if(a==='num')S.num=!S.num;
+ if(a==='car')pick(v);if(a==='change'){S.car=null;S.plan=null;S.ax=[];S.pkg=false;sfx('back')}if(a==='retrim'){S.tp=false;sfx('back')}if(a==='trim'){S.tp=true;S.trim=+v;S.plan=null;S.pkg=false}if(a==='col')S.col=+v;if(a==='plan')S.plan=v;if(a==='ins')S.ins=v;if(a==='pkg')S.pkg=!S.pkg;if(a==='num')S.num=!S.num;
  if(a==='ax'){const i=S.ax.indexOf(v);if(i>=0)S.ax.splice(i,1);else{S.ax.push(v);const nm=id=>id.replace(/^[^.]+\.jpg/,'');const bun=/套裝/.test(nm(v)),single=/抬頭顯示器|電子後視鏡/.test(nm(v));S.ax=S.ax.filter(x=>x===v||!(bun?/抬頭顯示器|電子後視鏡/.test(nm(x)):single&&/套裝/.test(nm(x))))}}
  const y=scrollY;render();scrollTo(0,y)});
 app.addEventListener('input',e=>{const i=e.target.id;if(['name','tel','line'].includes(i))S[i]=e.target.value});
