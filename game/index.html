@@ -119,7 +119,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
  if(a==='send'){const o=document.getElementById('out');if(!S.name.trim()||S.tel.replace(/\D/g,'').length<8){o.innerHTML='<p style="color:#a00;margin-top:8px">請先填姓名和電話</p>';sfx('no');return}
   sfx('win');confetti();
   const t=quote();o.innerHTML=`<p style="margin:10px 0 6px">已複製後，到 LINE 貼上送出：</p><textarea readonly>${esc(t)}</textarea><a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://line.me/ti/p/QrZBX3_JUj" target="_blank" rel="noopener">開啟 LINE</a>`;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(_){}return}
- if(a==='car')pick(v);if(a==='change'){S.car=null;S.plan=null;S.ax=[];S.pkg=false;sfx('back')}if(a==='retrim'){S.tp=false;sfx('back')}if(a==='trim'){S.tp=true;S.trim=+v;S.plan=null;S.pkg=false}if(a==='col')S.col=+v;if(a==='plan')S.plan=v;if(a==='ins')S.ins=v;if(a==='pkg')S.pkg=!S.pkg;if(a==='num')S.num=!S.num;
+ if(a==='car')pick(v);if(a==='change'){S.car=null;S.plan=null;S.ax=[];S.pkg=false;sfx('back')}if(a==='retrim'){S.tp=false;sfx('back')}if(a==='trim'){if(S.trim!==+v){S.plan=null;S.pkg=false}S.tp=true;S.trim=+v;return go(2)}if(a==='col')S.col=+v;if(a==='plan')S.plan=v;if(a==='ins')S.ins=v;if(a==='pkg')S.pkg=!S.pkg;if(a==='num')S.num=!S.num;
  if(a==='ax'){const i=S.ax.indexOf(v);if(i>=0)S.ax.splice(i,1);else{S.ax.push(v);const nm=id=>id.replace(/^[^.]+\.jpg/,'');const bun=/套裝/.test(nm(v)),single=/抬頭顯示器|電子後視鏡/.test(nm(v));S.ax=S.ax.filter(x=>x===v||!(bun?/抬頭顯示器|電子後視鏡/.test(nm(x)):single&&/套裝/.test(nm(x))))}}
  const y=scrollY;render();scrollTo(0,y)});
 app.addEventListener('input',e=>{const i=e.target.id;if(['name','tel','line'].includes(i))S[i]=e.target.value});
