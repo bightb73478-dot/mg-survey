@@ -8,7 +8,7 @@ body{background:var(--w2);color:var(--ink);font-family:"Noto Serif TC","Songti T
 #app{max-width:480px;margin:0 auto;background:var(--c);min-height:100vh;position:relative}
 .cv{position:relative}.cv img{width:100%;display:block}.cv button{position:absolute;background:transparent;border:0;cursor:pointer}
 header{background:var(--w);color:var(--c);padding:10px 12px 12px;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--br)}
-.dots{display:flex;justify-content:space-between;gap:3px}.dots span{flex:1;text-align:center;font-size:11px;opacity:.45}.dots i{display:block;font-style:normal;font-size:19px}.dots span.on{opacity:1;border-bottom:2px solid var(--br)}
+.dots{display:flex;justify-content:space-between;gap:3px}.dots span{cursor:pointer;flex:1;text-align:center;font-size:11px;opacity:.45}.dots i{display:block;font-style:normal;font-size:19px}.dots span.on{opacity:1;border-bottom:2px solid var(--br)}
 main{padding:14px 14px 110px}h2{font-size:22px;letter-spacing:.2em;text-align:center;margin:4px 0 14px;color:var(--w)}
 .card{background:#fffaf0;border:2px solid var(--br);border-radius:12px;padding:10px;margin-bottom:12px;width:100%;font:inherit;color:inherit;text-align:left;display:block;cursor:pointer}
 .card.on{border-color:var(--w);box-shadow:0 0 0 3px var(--w);}
@@ -87,10 +87,10 @@ function hero(){return `<img class="hero" src="${car().img(car().col[S.col][0])}
 function ready(){return [1,!!S.car,1,1,!!S.plan,!!S.ins,!!S.date,1][S.step]}
 function body(){
  const s=S.step;
- if(s===1)return '<h2>選車款</h2>'+Object.entries(CARS).map(([k,c])=>`<button class="card ${S.car===k?'on':''}" data-a="car" data-v="${k}"><img class="hero" src="${c.img(c.col[0][0])}" alt="${c.n}"><div class="row"><b>${c.n}</b><span>${c.trim[0][1]/10000} 萬起</span></div></button>`).join('')+(S.car?'<h2>選車型</h2>'+car().trim.map((t,i)=>`<button class="card ${S.trim===i?'on':''}" data-a="trim" data-v="${i}"><div class="row"><span>${t[0]}</span><b>${t[1]/10000} 萬</b></div></button>`).join(''):'');
+ if(s===1)return '<h2>選車款</h2>'+Object.entries(CARS).filter(([k])=>!S.car||S.car===k).map(([k,c])=>`<button class="card ${S.car===k?'on':''}" data-a="car" data-v="${k}"><img class="hero" src="${c.img(c.col[0][0])}" alt="${c.n}"><div class="row"><b>${c.n}</b><span>${c.trim[0][1]/10000} 萬起</span></div></button>`).join('')+(S.car?'<button class="card" data-a="change" style="text-align:center">↩ 換車款</button><h2>選車型</h2>'+car().trim.map((t,i)=>`<button class="card ${S.trim===i?'on':''}" data-a="trim" data-v="${i}"><div class="row"><span>${t[0]}</span><b>${t[1]/10000} 萬</b></div></button>`).join(''):'');
  if(s===2)return '<h2>選顏色</h2>'+hero()+`<div class="sw">${car().col.map((c,i)=>`<button class="${S.col===i?'on':''}" style="background:${c[2]}" data-a="col" data-v="${i}" aria-label="${c[1]}"></button>`).join('')}</div><div class="big">${car().col[S.col][1]}</div>`;
  if(s===3){const inc=included();return '<h2>選配件</h2>'+(inc?`<div class="blk">🎁 ${inc}</div>`:'')+(S.car==='g50'&&S.trim===0?`<button class="card ${S.pkg?'on':''}" data-a="pkg"><div class="row"><span>✨ 加購 PREMIUM 套件（9 項）</span><b>$45,000</b></div></button>`:'')+'<div class="grid">'+ACC[S.car].map(a=>{const id=a[2]+a[0];return `<button class="card ${S.ax.includes(id)?'on':''}" data-a="ax" data-v="${id}"><img src="${a[2]}" alt="" loading="lazy">${a[0]}<b>$${$(a[1])}${a[3]?' 起':''}</b></button>`}).join('')+'</div>'}
- if(s===4)return '<h2>選方案（擇一）</h2>'+plans().map(p=>`<button class="card ${S.plan===p.k?'on':''}" data-a="plan" data-v="${p.k}"><div class="row"><span class="ic">${p.i}</span><span class="grow"><b>${p.t}</b><br><span class="sm">${p.s}</span></span>${p.loan?`<span style="text-align:right"><span class="sm">月付約</span><br><b style="color:var(--w)">$${$(monthly(p))}</b></span>`:''}</div></button>`).join('');
+ if(s===4)return '<h2>選方案（擇一）</h2>'+plans().map(p=>`<button class="card ${S.plan===p.k?'on':''}" data-a="plan" data-v="${p.k}">${p.k==='bot'?'<img class="hero" src="robot.jpg" alt="伊萊克斯掃拖機器人" style="max-height:220px;object-fit:contain">':''}<div class="row"><span class="ic">${p.i}</span><span class="grow"><b>${p.t}</b><br><span class="sm">${p.s}</span></span>${p.loan?`<span style="text-align:right"><span class="sm">月付約</span><br><b style="color:var(--w)">$${$(monthly(p))}</b></span>`:''}</div></button>`).join('');
  if(s===5)return '<h2>選保險</h2>'+INS.map(x=>`<button class="card ${S.ins===x[0]?'on':''}" data-a="ins" data-v="${x[0]}"><div class="row"><span class="ic">${x[1]}</span><span class="grow"><b>${x[2]}</b><br><span class="sm">${x[3]}</span></span><b>約 $${$(x[4])}</b></div></button>`).join('')+'<p class="sm">保費為概估，實際依年齡、紀錄與保險公司核保為準。</p>';
  if(s===6){const k=calc();return `<h2>預計領牌日</h2><input type="date" id="date" value="${S.date}" min="${day(new Date())}"><div class="blk"><div class="big">$${$(k.tax)}</div><div class="sm" style="text-align:center">牌照稅＋燃料費（到年底 ${k.rd} 天）</div></div><button class="card ${S.num?'on':''}" data-a="num"><div class="row"><span>🔢 我要選車牌號碼</span><b>$2,000</b></div></button>`}
  const k=calc(),ln=(a,b)=>`<div class="ln"><span>${a}</span><b>${b}</b></div>`;const d=S.date.split('-');
@@ -98,6 +98,7 @@ function body(){
  +(k.p.loan?`<div class="blk"><div class="sm" style="text-align:center">月付約</div><div class="big">$${$(k.pay)}</div></div>`:'')
  +`<div class="blk"><h3>① 車價與方案</h3>${ln('車價','$'+$(k.price))}${ln('方案',k.p.t)}${k.p.cash?ln('現金折扣','－$'+$(k.p.cash))+ln('折扣後車價','$'+$(k.price-k.p.cash)):''}${k.p.loan?ln('貸款金額','$'+$(k.p.loan))+ln('頭期款（車價－貸款）','$'+$(k.price-k.p.loan))+ln('利率',k.p.r+'%（'+k.p.bank+'）'):''}${included()?ln('已含',included()):''}</div>`
  +(k.list.length?`<div class="blk"><h3>加裝配件</h3>${k.list.map(x=>ln(x[0],'$'+$(x[1]))).join('')}${k.off?ln('配件金折抵','－$'+$(k.off)):''}${ln('配件自付','$'+$(k.sum-k.off))}</div>`:(k.p.acc?`<div class="blk">🧰 尚有配件金 $${$(k.p.acc)}，可回「配件」挑選</div>`:''))
+ +(k.p.k==='bot'?'<div class="blk"><img class="hero" src="robot.jpg" alt="掃拖機器人"></div>':'')
  +`<div class="blk"><h3>② 保險（概估）</h3>${ln(k.ins[2],'約 $'+$(k.ins[4]))}</div>`
  +`<div class="blk"><h3>③ 稅金與領牌</h3>${ln('牌照稅＋燃料費','$'+$(k.tax))}${ln('領牌規費','$1,250')}${ln('領牌代辦費（含雜支）','$2,000')}${S.num?ln('選號費','$2,000'):''}${k.fee?ln('動保設定費','$'+$(k.fee)):''}</div>`
  +`<p class="sm" style="margin-bottom:12px">💡 新車貨物稅、汰舊換新各最高減 5 萬，符合資格可另申請。價格與優惠以公司公告、貸款審核及監理站核算為準。</p>`
@@ -107,17 +108,18 @@ function esc(v){return v.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function quote(){const k=calc();return ['【MG 購車體驗｜索取報價單】','姓名：'+S.name,'電話：'+S.tel,S.line?'LINE：'+S.line:'',k.c.n+' '+k.t[0]+'／'+k.c.col[S.col][1],'方案：'+k.p.t+(k.pay?'（月付約 $'+$(k.pay)+'）':''),'配件：'+(k.list.map(x=>x[0]).join('、')||'無'),'保險：'+k.ins[2],'預計領牌：'+S.date+(S.num?'（要選號）':'')].filter(Boolean).join('\n')}
 function render(){
  if(!S.step){app.innerHTML=`<div class="cv"><img src="cover.jpg" alt="MG 購車體驗">${[['hs',22.6,13.4],['zs',38.1,13.4],['g50',53.6,13.4]].map(h=>`<button style="left:14%;width:72%;top:${h[1]}%;height:${h[2]}%" data-a="quick" data-v="${h[0]}" aria-label="${h[0]}"></button>`).join('')}<button style="left:14%;width:54%;top:70.5%;height:6.7%" data-a="start" aria-label="開始體驗"></button>${snbar()}</div>`;return}
- app.innerHTML=`<header>${snbar()}<div class="dots">${STEPS.map((x,i)=>`<span class="${i+1===S.step?'on':''}"><i>${x[0]}</i>${x[1]}</span>`).join('')}</div></header><main>${body()}</main><footer><button class="btn g" data-a="back">上一步</button>${S.step<7?`<button class="btn" data-a="next" ${ready()?'':'disabled'}>下一步</button>`:`<button class="btn" data-a="again">再玩一次</button>`}</footer>`}
+ app.innerHTML=`<header>${snbar()}<div class="dots">${STEPS.map((x,i)=>`<span role="button" data-a="jump" data-v="${i+1}" class="${i+1===S.step?'on':''}"><i>${x[0]}</i>${x[1]}</span>`).join('')}</div></header><main>${body()}</main><footer><button class="btn g" data-a="back">上一步</button>${S.step<7?`<button class="btn" data-a="next" ${ready()?'':'disabled'}>下一步</button>`:`<button class="btn" data-a="again">再玩一次</button>`}</footer>`}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(a==='mus'){mOn=!mOn;audio();if(MG)MG.gain.value=mOn?.5:0;return render()}
  if(a==='fx'){sOn=!sOn;sfx('tap');return render()}
  audio();
  if(a==='car'||a==='quick')horn();else if(['trim','col','ins','num'].includes(a))sfx('tap');else if(['ax','plan','pkg'].includes(a))sfx('coin');
- if(a==='start')return go(1);if(a==='quick'){pick(v);return go(1)}if(a==='back')return go(S.step-1);if(a==='next')return go(S.step+1);if(a==='again'){S.car=null;S.plan=S.ins=null;S.ax=[];return go(0)}
+ if(a==='start')return go(1);if(a==='quick'){pick(v);return go(1)}if(a==='back')return go(S.step-1);
+ if(a==='jump'){let n=+v;if(n>1&&!S.car)n=1;else if(n===7&&!S.plan)n=4;else if(n===7&&!S.ins)n=5;return go(n)}if(a==='next')return go(S.step+1);if(a==='again'){S.car=null;S.plan=S.ins=null;S.ax=[];return go(0)}
  if(a==='send'){const o=document.getElementById('out');if(!S.name.trim()||S.tel.replace(/\D/g,'').length<8){o.innerHTML='<p style="color:#a00;margin-top:8px">請先填姓名和電話</p>';sfx('no');return}
   sfx('win');confetti();
   const t=quote();o.innerHTML=`<p style="margin:10px 0 6px">已複製後，到 LINE 貼上送出：</p><textarea readonly>${esc(t)}</textarea><a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://line.me/ti/p/QrZBX3_JUj" target="_blank" rel="noopener">開啟 LINE</a>`;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(_){}return}
- if(a==='car')pick(v);if(a==='trim'){S.trim=+v;S.plan=null;S.pkg=false}if(a==='col')S.col=+v;if(a==='plan')S.plan=v;if(a==='ins')S.ins=v;if(a==='pkg')S.pkg=!S.pkg;if(a==='num')S.num=!S.num;
+ if(a==='car')pick(v);if(a==='change'){S.car=null;S.plan=null;S.ax=[];S.pkg=false;sfx('back')}if(a==='trim'){S.trim=+v;S.plan=null;S.pkg=false}if(a==='col')S.col=+v;if(a==='plan')S.plan=v;if(a==='ins')S.ins=v;if(a==='pkg')S.pkg=!S.pkg;if(a==='num')S.num=!S.num;
  if(a==='ax'){const i=S.ax.indexOf(v);if(i>=0)S.ax.splice(i,1);else{S.ax.push(v);const nm=id=>id.replace(/^[^.]+\.jpg/,'');const bun=/套裝/.test(nm(v)),single=/抬頭顯示器|電子後視鏡/.test(nm(v));S.ax=S.ax.filter(x=>x===v||!(bun?/抬頭顯示器|電子後視鏡/.test(nm(x)):single&&/套裝/.test(nm(x))))}}
  const y=scrollY;render();scrollTo(0,y)});
 app.addEventListener('input',e=>{const i=e.target.id;if(['name','tel','line'].includes(i))S[i]=e.target.value});
