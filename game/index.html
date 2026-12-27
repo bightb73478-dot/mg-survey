@@ -143,7 +143,7 @@ function body(){
  +(k.list.length?`<div class="blk"><h3>加裝配件</h3>${k.list.map(x=>ln(x[0],'$'+$(x[1]))).join('')}${k.off?ln('配件金折抵','－$'+$(k.off)):''}${ln('配件自付','$'+$(k.sum-k.off))}</div>`:(k.p.acc?`<div class="blk">🧰 尚有配件金 $${$(k.p.acc)}，可回「配件」挑選</div>`:''))
  +(k.p.k==='bot'?'<div class="blk" style="text-align:center"><img class="hero" src="robot.jpg" alt="掃拖機器人"><p class="sm">伊萊克斯 安心管家 800 SLIM 全能掃拖機器人<br>型號 EFR82224</p></div>':'')
  +`<div class="blk"><h3>② 保險（概估）</h3>${ln(k.ins[2],'約 $'+$(k.ins[4]))}<div class="sm" style="margin-top:4px">內含：${INSHAS}</div></div>`
- +`<div class="blk"><h3>③ 稅金與領牌</h3>${ln('牌照稅＋燃料費','$'+$(k.tax))}${ln('領牌規費','$1,250')}${ln('領牌代辦費（含雜支）','$2,000')}${S.num?ln('選號費','$2,000'):''}${k.fee?ln('動保設定費','$'+$(k.fee)):''}</div>`
+ +`<div class="blk"><h3>③ 稅金與領牌</h3>${ln('牌照稅＋燃料費','$'+$(k.tax))}${ln('領牌規費','$1,250')}${S.num?ln('選號費','$2,000'):''}${k.fee?ln('動保設定費','$'+$(k.fee)):''}</div>`
  +`<p class="sm" style="margin-bottom:12px">💡 新車貨物稅、汰舊換新各最高減 5 萬，符合資格可另申請。價格與優惠以公司公告、貸款審核及監理站核算為準。</p>`
  +`<div class="blk"><h3>接下來的購車流程</h3><div class="flow">${[['🔑','賞車試乘'],['🧾','確認報價'],['✍️','下訂簽約'],['🏦','貸款審核'],['📄','投保'],['🪪','領牌'],['🎀','交車']].map(x=>`<div><i>${x[0]}</i>${x[1]}</div>`).join('')}</div></div>`
  +`<div class="blk"><h3>索取正式報價單</h3><input type="text" id="name" placeholder="姓名" value="${esc(S.name)}"><input type="tel" id="tel" placeholder="電話" value="${esc(S.tel)}"><input type="text" id="line" placeholder="LINE ID（選填）" value="${esc(S.line)}"><button class="btn" data-a="send" style="width:100%">送出，請顧問聯絡我</button><p class="sm" style="margin-top:6px">資料只用於報價聯絡。${WHO()}</p><div id="out"></div></div>`}
