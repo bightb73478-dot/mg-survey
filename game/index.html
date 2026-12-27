@@ -148,7 +148,7 @@ function body(){
  +`<div class="blk"><h3>③ 稅金與領牌</h3>${ln('牌照稅＋燃料費','$'+$(k.tax))}${ln('領牌規費','$1,250')}${S.num?ln('選號費','$2,000'):''}${k.fee?ln('動保設定費','$'+$(k.fee)):''}</div>`
  +`<p class="sm" style="margin-bottom:12px">💡 新車貨物稅、汰舊換新各最高減 5 萬，符合資格可另申請。價格與優惠以公司公告、貸款審核及監理站核算為準。</p>`
  +`<div class="blk"><h3>接下來的購車流程</h3><div class="flow">${[['🔑','賞車試乘'],['🧾','確認報價'],['✍️','下訂簽約'],['🏦','貸款審核'],['📄','投保'],['🪪','領牌'],['🎀','交車']].map(x=>`<div><i>${x[0]}</i>${x[1]}</div>`).join('')}</div></div>`
- +`<div class="blk"><h3>了解優惠方案及其他細節</h3><input type="text" id="name" placeholder="姓名" value="${esc(S.name)}"><input type="tel" id="tel" placeholder="電話" value="${esc(S.tel)}"><input type="text" id="line" placeholder="LINE ID（選填）" value="${esc(S.line)}"><button class="btn" data-a="send" style="width:100%">送出，請顧問聯絡我</button><p class="sm" style="margin-top:6px">資料只用於報價聯絡。${WHO()}</p>${STORE()}<div id="out"></div></div>`}
+ +`<div class="blk"><h3>了解優惠方案及其他細節</h3><input type="text" id="name" placeholder="姓名" value="${esc(S.name)}"><input type="tel" id="tel" placeholder="電話" value="${esc(S.tel)}"><input type="text" id="line" placeholder="LINE ID（選填）" value="${esc(S.line)}"><button class="btn" data-a="send" style="width:100%">幫我規劃最佳優惠方案</button><p class="sm" style="margin-top:6px">資料只用於報價聯絡。${WHO()}</p>${STORE()}<div id="out"></div></div>`}
 /* 潭子所門市版：?s=tz，最後一頁只放營業所資訊 */
 const TZ=new URLSearchParams(location.search).get('s')==='tz';
 const WHO=()=>TZ?'順怡 MG 潭子所 <a href="tel:0425355200">04-2535-5200</a><br>台中市潭子區中山路一段420號':'顧問 馮昱 <a href="tel:0970016200">0970016200</a>';
