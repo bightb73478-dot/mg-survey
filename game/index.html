@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="MG 自助點車｜專屬顧問 馮昱"><meta property="og:image" content="https://bightb73478-dot.github.io/mg-survey/game/share_tz.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:description" content="點圖片開始點車：選車款、顏色、配件，想了解詳情再填單">
 <title>順怡 MG 潭子所｜MG 自助點車</title>
-<meta name="description" content="MG 自助點車：依序選車款、顏色、配件、付款方式、保險與領牌日，想了解詳情可填單拿收費單。老錢風酒紅販賣機封面，附音樂與音效。">
+<meta name="description" content="MG 自助點車：依序選車款、顏色、配件、付款方式、保險與領牌日，想了解詳情可填單拿報價單。老錢風酒紅販賣機封面，附音樂與音效。">
 <script>/* 按鈕與完成頁字型：改名載入，避免影響其他文字 */
 fetch('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap').then(r=>r.text()).then(t=>{const e=document.createElement('style');e.textContent=t.replace(/'Noto Serif TC'/g,"'BtnSerif'");document.head.appendChild(e)}).catch(()=>{});</script>
 <style>
@@ -160,7 +160,7 @@ function body(){
  +`<div class="blk"><h3>③ 稅金與領牌</h3>${ln('牌照稅＋燃料費','$'+$(k.tax))}${ln('領牌規費','$1,250')}${S.num?ln('選號費','$2,000'):''}${k.p.loan?ln('動保設定費','？？'):''}</div>`
  +`<p class="sm" style="margin-bottom:12px">💡 新車貨物稅、汰舊換新各最高減 5 萬，符合資格可另申請。價格與優惠以公司公告、貸款審核及監理站核算為準。</p>`
  +`<div class="blk"><h3>接下來的購車流程</h3><div class="flow">${[['🔑','賞車試乘'],['🧾','確認報價'],['✍️','下訂簽約'],['🏦','貸款審核'],['📄','投保'],['🪪','領牌'],['🎀','交車']].map(x=>`<div><i>${x[0]}</i>${x[1]}</div>`).join('')}</div></div>`
- +`<div class="blk"><h3>📩 想了解詳情？填單拿收費單</h3><input type="text" id="name" placeholder="姓名" value="${esc(S.name)}"><input type="tel" id="tel" placeholder="電話" value="${esc(S.tel)}"><input type="text" id="line" placeholder="LINE ID（選填）" value="${esc(S.line)}">${TZ?`<input type="text" id="rep" placeholder="指定業代（選填）" value="${esc(S.rep)}">`:''}<button class="btn gold" data-a="send" style="width:100%">我要拿收費單</button><p class="sm" style="margin-top:6px">資料只用於聯絡。${WHO()}</p>${STORE()}<div id="out"></div></div>`}
+ +`<div class="blk"><h3>📩 想了解詳情？填單拿報價單</h3><input type="text" id="name" placeholder="姓名" value="${esc(S.name)}"><input type="tel" id="tel" placeholder="電話" value="${esc(S.tel)}"><input type="text" id="line" placeholder="LINE ID（選填）" value="${esc(S.line)}">${TZ?`<input type="text" id="rep" placeholder="指定業代（選填）" value="${esc(S.rep)}">`:''}<button class="btn gold" data-a="send" style="width:100%">索取報價單</button><p class="sm" style="margin-top:6px">資料只用於聯絡。${WHO()}</p>${STORE()}<div id="out"></div></div>`}
 /* 潭子所門市版：?s=tz，最後一頁只放營業所資訊 */
 const TZ=new URLSearchParams(location.search).get('s')==='tz';
 const WHO=()=>TZ?'順怡 MG 潭子所 <a href="tel:0425355200">04-2535-5200</a><br>台中市潭子區中山路一段420號':'顧問 馮昱 <a href="tel:0970016200">0970016200</a>';
@@ -184,7 +184,7 @@ function qtable(q){const E=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),rows=
   rows.push([m[1].replace('（可另外申請）','').replace('PREMIUM 套件','套件'),m[1]==='配件'?m[2].split('、').join('\n'):m[2]])});
  const ri=notes.findIndex(n=>n.startsWith('退稅')),rf=ri<0?'':notes.splice(ri,1)[0];
  return '<table class="qt">'+rows.map(([k,v])=>'<tr'+(/車價$/.test(k)?' class="qpr"':'')+'><th>'+E(k)+'</th><td>'+E(v)+(k==='貨物稅補貼'&&rf?'<b style="display:block;color:#c8102e">'+E(rf)+'</b>':'')+'</td></tr>').join('')+'</table>'+notes.map(n=>'<p class="sm">'+E(n)+'</p>').join('')}
-function doneView(){const k=calc();return `<header>${snbar()}</header><main class="om"><div class="seal">✓</div><h2>完成</h2><div class="rule">◆</div><p style="margin:0 0 12px">已收到您的需求<br>收費單由專人提供給您</p>${hero()}<p style="margin:6px 0 12px"><b>${k.c.n} ${k.t[0]}</b>｜${cols()[S.col][1]}</p><div class="blk"><p class="sm">${WHO()}</p>${STORE()}${AFTER()}</div><button class="btn" data-a="again">再玩一次</button></main>`}
+function doneView(){const k=calc();return `<header>${snbar()}</header><main class="om"><div class="seal">✓</div><h2>完成</h2><div class="rule">◆</div><p style="margin:0 0 12px">已收到您的需求<br>報價單由專人提供給您</p>${hero()}<p style="margin:6px 0 12px"><b>${k.c.n} ${k.t[0]}</b>｜${cols()[S.col][1]}</p><div class="blk"><p class="sm">${WHO()}</p>${STORE()}${AFTER()}</div><button class="btn" data-a="again">再玩一次</button></main>`}
 function render(){
  if(S.done){app.innerHTML=doneView();return}
  if(!S.step){app.innerHTML=`<div class="cv"><img src="cover.jpg?v=2" alt="MG 自助點車">${[['hs',22.6,13.4],['zs',38.1,13.4],['g50',53.6,13.4]].map(h=>`<button style="left:14%;width:72%;top:${h[1]}%;height:${h[2]}%" data-a="quick" data-v="${h[0]}" aria-label="${h[0]}"></button>`).join('')}<button style="left:14%;width:54%;top:70.5%;height:6.7%" data-a="start" aria-label="開始體驗"></button>${snbar()}</div>`;return}
