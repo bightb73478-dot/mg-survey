@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>接待成交練習</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#17181c;--mute:#70747d;--red:#c8102e;--line:#e3e5ea;--me:#c8102e}
+@media(prefers-color-scheme:dark){:root{--bg:#121316;--card:#1d1f24;--ink:#f1f2f4;--mute:#9a9ea8;--line:#31343b}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:520px;margin:auto;min-height:100vh;padding:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px}
+button:disabled{opacity:.45}
+.red{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+
+<section id="home">
+<style>
+#home h1{font-size:26px;text-align:center;margin:12px 0 4px}
+.flow{display:flex;justify-content:center;gap:6px;font-size:26px;margin:8px 0 18px;align-items:center}
+.flow i{font-style:normal;color:var(--mute);font-size:14px}
+#pick h3{font-size:18px;margin:10px 0 6px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pick button{padding:8px 2px;min-width:0;border-radius:16px;border:2px solid var(--c);line-height:1.3}
+.pick b{display:block;font-size:34px;font-weight:400;line-height:1.3}
+.pick span{font-size:13px}
+.cars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.cars button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:700}
+#best{text-align:center;color:var(--mute)}
+</style>
+<h1>🚗 接待成交練習</h1>
+<div class="flow">👋<i>▶</i>🔍<i>▶</i>🚘<i>▶</i>🛣️<i>▶</i>💰<i>▶</i>🤝</div>
+<div class="cars" id="cars"></div>
+<div id="pick"></div>
+<p id="best"></p>
+<style>.more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.more button{font-size:19px;padding:14px}</style>
+<div class="more"><button id="toQuote">📄 報價單</button><button id="toComp">⚔️ 競品</button></div>
+</section>
+
+<section id="chat" hidden>
+<style>
+#chat{display:flex;flex-direction:column;padding-bottom:96px}
+.top{position:sticky;top:0;z-index:2;flex:none;display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:8px 10px}
+#me svg{width:72px;height:72px;display:block}
+.meter{flex:1}
+.bar{height:16px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#f59e0b,#c8102e);transition:width .5s}
+.steps{display:flex;justify-content:space-between;margin-top:6px;font-size:20px}
+.steps span{opacity:.25}
+.steps span.on{opacity:1}
+#log{max-height:44vh;max-height:44dvh;overflow-y:auto;padding:10px 2px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 13px;border-radius:18px;white-space:pre-wrap}
+.cust{background:var(--card);align-self:flex-start}
+.mine{background:var(--me);color:#fff;align-self:flex-end}
+.delta{align-self:flex-start;font-size:14px;font-weight:700;color:var(--mute);margin-top:-4px}
+.delta.up{color:#1a9d4b}.delta.down{color:var(--red)}
+.tip{align-self:center;font-size:14px;color:var(--mute)}
+#mic{display:block;width:100%;padding:16px;font-size:20px;margin:4px 0 8px;flex:none}
+.send{display:flex;gap:6px}
+.send input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.tools button{flex:1;padding:6px}
+</style>
+<div class="top">
+<div id="me"></div>
+<div class="meter">
+<div>🔥 <b id="heat">30</b>　<span id="who"></span></div>
+<div class="bar"><div id="fill"></div></div>
+<div class="steps" id="steps"></div>
+</div>
+<button id="voice" aria-label="客人聲音開關">🔊</button>
+</div>
+<div class="tools">
+<button id="cComp">⚔️ 競品</button>
+<button id="cQuote">📄 報價</button>
+<button id="hint">💡 提示</button>
+<button id="photo">📷 出示</button><input type="file" id="file" accept="image/*" hidden>
+<button id="finish">🏁 評分</button>
+<button id="back">🏠</button>
+</div>
+<div id="log"></div>
+<button id="mic" class="red">🎤 按我說話</button>
+<div class="send">
+<input id="text" placeholder="你怎麼回？" autocomplete="off">
+<button id="go" class="red">送出</button>
+</div>
+</section>
+
+<section id="result" hidden>
+<style>
+#result{text-align:center}
+.ring{width:170px;height:170px;border-radius:50%;margin:16px auto;display:grid;place-items:center}
+.ring b{width:136px;height:136px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:52px}
+.box{background:var(--card);border-radius:18px;padding:12px 16px;margin:10px 0;text-align:left}
+#outcome{font-size:30px;font-weight:800}
+</style>
+<div id="outcome"></div>
+<div class="ring" id="ring"><b id="score"></b></div>
+<div class="box" id="good"></div>
+<div class="box" id="fix"></div>
+<div class="box" id="best-line"></div>
+<button class="red" id="again">🔁 再練一次</button>
+</section>
+
+<section id="comp" hidden>
+<style>
+.hd{display:flex;gap:8px;align-items:center;margin-bottom:10px}.hd h2{font-size:21px;flex:1}
+.cars2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cars2 button[aria-pressed=true]{background:var(--red);color:#fff}
+.rv{background:var(--card);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.rv b{font-size:18px}.rv em{float:right;font-style:normal;font-weight:700}
+.rv p{font-size:15px}
+.rng{height:10px;background:var(--line);border-radius:6px;position:relative;margin:6px 0}
+.rng i{position:absolute;top:0;bottom:0;border-radius:6px;background:#8a8f99}
+.rv.mg{border:2px solid var(--red)}.rv.mg .rng i{background:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<div class="hd"><button class="home">🏠</button><h2>⚔️ 競品一覽</h2></div>
+<div class="cars2" id="cars2"></div>
+<div id="rivals"></div>
+<p class="note">建議售價（萬），整理自 2026/12 前公開網路資料，可能有變動；MG 以公司通報為準。</p>
+</section>
+
+<section id="quote" hidden>
+<style>
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f label{font-size:14px;color:var(--mute);min-width:0}
+.f .w{grid-column:1/-1}
+.f input,.f select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px}
+.sum{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0;font-size:22px;font-weight:800}
+.sum small{display:block;font-size:15px;font-weight:400}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{flex:1}
+#qimg{width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+</style>
+<div class="hd"><button class="home">🏠</button><h2>📄 報價單</h2></div>
+<div class="f" id="qf">
+<label>👤 客戶<input id="q_name"></label><label>📞 電話<input id="q_tel" inputmode="tel"></label>
+<label class="w">🚗 車型<select id="q_model"></select></label>
+<label>🎨 車色<input id="q_color"></label><label>💲 車價（元）<input id="q_price" inputmode="numeric"></label>
+<label>➖ 折扣<input id="q_off" inputmode="numeric"></label><label>➖ 貨物稅減徵<input id="q_tax" inputmode="numeric"></label>
+<label>➖ 舊換新<input id="q_trade" inputmode="numeric"></label><label>➕ 領牌/稅費<input id="q_plate" inputmode="numeric"></label>
+<label>➕ 保險<input id="q_ins" inputmode="numeric"></label><label>➕ 配件<input id="q_acc" inputmode="numeric"></label>
+<label>💰 訂金<input id="q_dep" inputmode="numeric"></label><label>🏦 貸款金額<input id="q_loan" inputmode="numeric"></label>
+<label>📅 期數<input id="q_n" inputmode="numeric"></label><label>％ 年利率<input id="q_rate" inputmode="decimal"></label>
+<label class="w">📝 備註<input id="q_memo"></label>
+<label class="w">📷 附照片<input type="file" id="q_photo" accept="image/*"></label>
+</div>
+<div class="sum" id="qsum"></div>
+<div class="acts"><button class="red" id="qmake">🖼️ 產生給客人</button><button id="qsave" hidden>⬇️ 下載</button><button id="qclear">🧹 清空</button></div>
+<button class="red" id="qshow" style="width:100%;margin-top:8px" hidden>📤 出示給客人，回對話</button>
+<p class="note" id="qnote" hidden>手機：長按圖片即可儲存或分享</p>
+<img id="qimg" alt="報價單" hidden>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const CARS=['MG HS','MG ZS','MG4','G50 PLUS'];
+const RIVALS={
+'MG HS':{mg:[93.9,124.9,'同級起價低、配備多；PHEV 291匹'],list:[
+['Toyota RAV4',104,149,'油電省油、保值','算每年里程；比同預算配備'],
+['Honda CR-V',99.9,129.9,'後座空間、底盤','請客人帶家人實坐、試駕'],
+['Hyundai Tucson L',99,131.9,'長軸後座、油電可選','比實際成交配備與保固'],
+['Kia Sportage',119.9,138.9,'造型、科技座艙','同配備下價差多少'],
+['Nissan X-Trail',99.9,149.9,'輕油電、舒適','比馬力、配備、總價']]},
+'MG ZS':{mg:[69.9,74.9,'360°環景、Level 2；油耗15.3'],list:[
+['Toyota Yaris Cross',69.5,79.5,'油耗17.5、Toyota 保值','比配備：環景、電動尾門、電動椅'],
+['Honda HR-V',79.9,95.9,'空間靈活、有油電','價差可付幾年油錢'],
+['Nissan Kicks',74.9,85.5,'好停好開、尾廂大','比配備與入手價'],
+['Mitsubishi XForce',79.9,84.2,'後座空間、離地高','問用途，比配備總價']]},
+'MG4':{mg:[99.9,118.9,'204匹後驅、續航567km'],list:[
+['Hyundai Inster',94.9,109.9,'小巧好停、韓系','比車格、馬力、續航 413–465'],
+['Toyota bZ4X',128,128,'Toyota 品牌、車身大','價差約28萬，問真需要嗎'],
+['Tesla Model 3',174.99,233.79,'超充、品牌話題','預算差很多，回到用車需求']]},
+'G50 PLUS':{mg:[108.5,108.5,'正七人座、180匹、Level 2'],list:[
+['Hyundai Custin',130.9,163.9,'2.0T、電動側滑門、雙天窗','省下的預算很可觀，確認是否必須滑門']]}
+};
+const TRIMS=[['HS 1.5T 旗艦版',939000],['HS 1.5T MAX',939000],['HS 2.0T AWD 旗艦版',1099000],['HS PHEV MAX',1249000],['ZS 1.5L 玩家版',699000],['ZS 1.5L 玩美版',729000],['ZS 1.5L 玩美Cool版',749000],['MG4 旗艦版',999000],['MG4 XPower',1189000],['G50 PLUS 旗艦版',1085000]];
+const rivalText=()=>{const c=RIVALS[S.car];return `MG ${S.car} 建議售價約${c.mg[0]}–${c.mg[1]}萬（${c.mg[2]}）。競品：`+c.list.map(x=>`${x[0]} ${x[1]}–${x[2]}萬，強項：${x[3]}`).join('；')};
+const STAGES=['👋','🔍','🚘','🛣️','💰','🤝'];
+let S={view:'home',car:'MG HS',type:'easy',log:[],heat:30,stage:0,mood:'normal',end:null,mute:false,report:null};
+let compCar=null,inChat=false,sample=null,tts=null,dl=null,busy=false,run=0,canImg=false,carPhoto=null,shot=null;
+
+function face(m){
+ const mouth={happy:'M38 66 Q50 80 62 66',normal:'M40 69 L60 69',doubt:'M40 71 Q50 64 60 69',angry:'M38 74 Q50 62 62 74'}[m]||'M40 69 L60 69';
+ const brow={angry:'M28 34 L44 42 M72 34 L56 42',doubt:'M28 36 L44 36 M56 33 L72 27',happy:'M29 36 Q36 31 43 36 M57 36 Q64 31 71 36',normal:'M29 36 L43 36 M57 36 L71 36'}[m];
+ const bg={happy:'#8fd19e',normal:'#ffd166',doubt:'#f4a261',angry:'#ef6f6c'}[m];
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="客人表情"><circle cx="50" cy="50" r="46" fill="${bg||'#ffd166'}"/><path d="${brow||''}" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="36" cy="48" r="5" fill="#222"/><circle cx="64" cy="48" r="5" fill="#222"/><path d="${mouth}" stroke="#222" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+function show(v){S.view=v;for(const i of ['home','chat','result','comp','quote'])$(i).hidden=i!==v;}
+function bubble(cls,t){const d=document.createElement('div');d.className=cls.startsWith('delta')?cls:'msg '+cls;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;return d;}
+function paint(){
+ $('heat').textContent=S.heat;$('fill').style.width=S.heat+'%';
+ $('me').innerHTML=face(S.mood);
+ $('who').textContent=person()[0]+' '+LEVEL[S.type].name+'・'+S.car;
+ $('steps').innerHTML=STAGES.map((s,i)=>`<span class="${i<=S.stage?'on':''}">${s}</span>`).join('');
+}
+function redraw(){$('log').textContent='';S.log.forEach(m=>bubble(m.r==='me'?'mine':m.r==='tip'?'tip':m.r==='d'?m.c:'cust',m.t));paint();}
+function cars(){
+ $('cars').innerHTML='';
+ CARS.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===S.car);b.onclick=()=>{S.car=c;cars()};$('cars').append(b)});
+ try{const b=localStorage.getItem('best');$('best').textContent=b?'🏆 最高分 '+b:''}catch(e){}
+}
+function speak(t){if(tts&&!S.mute)tts.speak(t,{language:'zh-TW'}).catch(()=>{});}
+
+const LEVEL={
+ easy:{name:'簡單',heat:45,mood:'happy',hello:c=>`你好，我很喜歡 ${c}，想看一下。`,
+  who:'友善好聊的客人：預算足夠，問題簡單。業務回答合理就明顯加溫。'},
+ mid:{name:'標準',heat:30,mood:'normal',hello:c=>`你好，我想了解一下 ${c}。`,
+  who:'標準的一般客人：客氣但謹慎，有一兩個正常疑慮。業務有問需求、答得實在才加溫。'},
+ hard:{name:'困難',heat:20,mood:'doubt',hello:c=>`我只是隨便看看喔。${c} 最低多少？別家開的條件很好耶。`,
+  who:'非常刁鑽的客人：會拿別牌來壓、偶爾故意挖洞。但仍講道理：業務若有同理、問對需求、誠實、給具體下一步，才慢慢軟化。敷衍、亂承諾、批評別牌會讓你不爽。'}
+};
+const PEOPLE={
+ easy:[['😄','爽快小資','第一台車，爽快直接，喜歡就買，怕手續麻煩','你好！我想買第一台車，{c} 好看耶！'],
+  ['🤩','MG粉絲','做過功課很喜歡英倫風，只想確認顏色、配備、交車','我看 {c} 很久了，今天終於來了！'],
+  ['👶','新手爸媽','剛有小孩，最在意安全、空間、兒童座椅','我們剛生寶寶，想看 {c} 安不安全。'],
+  ['👴','退休阿伯','和氣愛聊天，重視好上下車、好操作、服務近','少年仔，我退休了想換台車，{c} 好開嗎？']],
+ mid:[['🧮','精打細算','什麼都算：月付、稅金、油錢、保險','我想了解 {c}，一個月大概要花多少？'],
+  ['🤓','理性工程師','看規格數據，追問原理、保固，不吃話術','{c} 的規格我看過了，有幾個問題想確認。'],
+  ['👩‍❤️‍👨','太太做主','自己喜歡但太太有疑慮，常說要回去問','我是喜歡 {c} 啦，但我太太還沒點頭。'],
+  ['😶','沉默寡言','回話很短，要業務主動問對問題才肯多說','嗯……看一下 {c}。']],
+ hard:[['🔪','殺價高手','只談價格與贈品，一直壓，假裝要走','{c} 最低多少？直接講底價。'],
+  ['🕵️','競品達人','熟每台競品的價格配備，逐項打臉、抓錯','我 RAV4、CR-V 那些都看透了，{c} 憑什麼讓我考慮？'],
+  ['🙄','挑剔猶豫','質疑品牌、保值、妥善率，永遠有下一個疑慮','MG 喔……保值性跟品質我很懷疑。'],
+  ['⏰','趕時間老闆','沒耐心，講太長就翻臉，只要重點和結論','我只有五分鐘，{c} 為什麼要買？']]
+};
+const person=()=>PEOPLE[S.type][S.p||0];
+const persona=()=>LEVEL[S.type].who.split('：')[0]+`，性格是「${person()[1]}」：${person()[2]}。開場已說過。演出這個性格。難度準則：`+LEVEL[S.type].who;
+Object.entries({easy:['🟢 簡單','#4caf72'],mid:['🟡 標準','#e0a800'],hard:['🔴 困難','#d9433f']}).forEach(([k,[t,c]])=>{
+ const h=document.createElement('h3');h.textContent=t;const g=document.createElement('div');g.className='pick';
+ PEOPLE[k].forEach((x,i)=>{const b=document.createElement('button');b.dataset.type=k;b.style.setProperty('--c',c);
+  const e=document.createElement('b');e.textContent=x[0];const n=document.createElement('span');n.textContent=x[1];b.append(e,n);b.onclick=()=>start(k,i);g.append(b)});
+ $('pick').append(h,g);
+});
+const talk=()=>S.log.filter(m=>m.r==='me'||m.r==='c').map(m=>(m.r==='me'?'業務：':'客人：')+m.t).join('\n');
+
+async function ask(prompt,img){return sample.json(prompt,img?{cache:false,modelTier:'default',images:[img]}:{cache:false,modelTier:'default'});}
+function fail(e){
+ bubble('tip',e&&e.code==='rate_limited'?'⏳ 太快了，等一下再送':e&&e.code==='not_granted'?'⚠️ 要允許使用 Claude 才能對話':'⚠️ 沒接通，再送一次');
+}
+function lock(v){busy=v;$('go').disabled=$('finish').disabled=$('hint').disabled=v;}
+
+async function send(){
+ const img=shot;const t=$('text').value.trim()||(img?'（拿資料給您看）':'');if(!t||busy||S.end)return;
+ if(!sample){bubble('tip','⚠️ AI 客人只能在 Claude 裡對話；這裡可用報價單與競品');return;}
+ const me=run;shot=null;$('text').value='';S.log.push({r:'me',t});bubble('mine',t);
+ lock(true);const wait=bubble('cust','…');
+ try{
+  const r=await ask(`你在汽車展示間扮演客人，對方是台灣的 MG 汽車銷售顧問，在練習接待與成交。想看的車：${S.car}。
+${persona()}
+你很懂競品（依難度使用：簡單偶爾提一台；標準會具體比價比配備；困難是做足功課的高手，點名車款、引用價格與強項、拆解業務說法、對含糊或錯誤的回答緊追不放）。競品只用下列資料，不要另外編數字：
+${rivalText()}
+${img?'業務出示了附圖這張資料，請看圖回應。':''}
+規則：只當客人，不教學。用台灣口語繁體中文，每次 1 到 3 句。不要自己編車價、優惠或規格數字。
+目前成交溫度 ${S.heat}/100，階段 ${S.stage}（0迎賓 1需求 2賞車 3試駕 4報價 5成交）。
+只有業務明確邀請下訂且溫度達 80 以上，才可以答應下訂（end="deal"）。溫度降到 10 以下就離開（end="leave"）。
+對話：
+${talk()}
+只回 JSON：{"say":"客人說的話","heat":0到100整數,"stage":0到5整數,"mood":"happy|normal|doubt|angry","end":null或"deal"或"leave"}`,img);
+  if(me!==run)return;
+  wait.remove();
+  const say=String(r.say||'嗯……');S.log.push({r:'c',t:say});bubble('cust',say);
+  const before=S.heat;S.heat=Math.max(0,Math.min(100,Math.round(+r.heat)||0));
+  const df=S.heat-before,dc='delta'+(df>0?' up':df<0?' down':''),dt=`🔥 ${S.heat} 分（${df>0?'▲'+df:df<0?'▼'+(-df):'持平'}）`;
+  S.log.push({r:'d',c:dc,t:dt});bubble(dc,dt);
+  S.stage=Math.max(0,Math.min(5,Math.round(+r.stage)||0));
+  S.mood=['happy','normal','doubt','angry'].includes(r.mood)?r.mood:'normal';
+  S.end=r.end==='deal'||r.end==='leave'?r.end:null;
+  paint();speak(say);lock(false);
+  if(S.end){lock(true);setTimeout(()=>{if(me===run){lock(false);grade()}},2500);}
+ }catch(e){
+  if(me!==run)return;
+  wait.remove();S.log.pop();$('log').lastChild.remove();$('text').value=t;lock(false);fail(e);
+ }
+}
+
+async function hint(){
+ if(busy||!sample)return;const me=run;lock(true);
+ try{
+  const r=await ask(`汽車銷售教練。看對話，給業務下一句可以直接講的話（繁體中文，40字內，不編價格優惠，不承諾贈品）。
+${talk()}
+只回 JSON：{"tip":"..."}`);
+  if(me!==run)return;
+  const t='💡 '+r.tip;S.log.push({r:'tip',t});bubble('tip',t);
+ }catch(e){if(me===run)fail(e)}
+ if(me===run)lock(false);
+}
+
+async function grade(){
+ if(busy||!sample)return;
+ if(!S.log.some(m=>m.r==='me')){bubble('tip','先聊幾句再評分');return;}
+ const me=run;lock(true);const w=bubble('tip','📝 評分中…');
+ try{
+  const r=await ask(`汽車銷售教練，評這場接待。結果：${S.end==='deal'?'成交':S.end==='leave'?'客人離開':'尚未成交'}。
+看：迎賓、問需求、介紹、邀試駕、處理異議、要求成交；亂承諾贈品或優惠要扣分。繁體中文，每點 12 字內。
+${talk()}
+只回 JSON：{"score":0到100,"good":["最多3點"],"fix":["最多3點"],"line":"最該改的一句，示範講法，40字內"}`);
+  if(me!==run)return;
+  S.report=r;w.remove();lock(false);result();
+ }catch(e){if(me===run){w.remove();lock(false);fail(e)}}
+}
+function result(){
+ const r=S.report,n=Math.max(0,Math.min(100,Math.round(+r.score)||0));
+ $('outcome').textContent=S.end==='deal'?'🎉 成交！':S.end==='leave'?'🚪 客人走了':'⏸️ 還沒成交';
+ $('score').textContent=n;$('ring').style.background=`conic-gradient(var(--red) ${n}%,var(--line) 0)`;
+ $('good').textContent='';$('fix').textContent='';
+ const fill=(id,icon,a)=>[].concat(a||[]).slice(0,3).forEach(x=>{const p=document.createElement('p');p.textContent=icon+' '+x;$(id).append(p)});
+ fill('good','✅',r.good);fill('fix','🔧',r.fix);
+ $('best-line').textContent='🗣️ '+(r.line||'');
+ try{if(n>(+localStorage.getItem('best')||0))localStorage.setItem('best',n)}catch(e){}
+ show('result');
+}
+
+function start(type,i){
+ S.type=type;S.p=i;
+ run++;lock(false);if(tts)tts.stop();
+ const L=LEVEL[type],hello=person()[3].replaceAll('{c}',S.car);
+ Object.assign(S,{type,log:[{r:'c',t:hello}],heat:L.heat,stage:0,mood:L.mood,end:null,report:null});
+ show('chat');redraw();speak(hello);
+ if(!sample)bubble('tip','ℹ️ 這裡沒有 AI 客人；要對話請到 Claude 開啟');
+}
+function home(){run++;lock(false);if(tts)tts.stop();cars();show('home');}
+
+$('go').onclick=send;
+$('text').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
+$('hint').onclick=hint;$('finish').onclick=grade;
+$('back').onclick=home;$('again').onclick=home;
+$('voice').onclick=()=>{S.mute=!S.mute;$('voice').textContent=S.mute?'🔇':'🔊';if(S.mute&&tts)tts.stop()};
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dict=null,rec=null,typed=false;
+let quiet=0;
+function hush(){clearTimeout(quiet);quiet=setTimeout(()=>{if(dict&&dict.active())dict.stop().then(heard).catch(()=>micUI(false))},1800);}
+function micUI(on){$('mic').textContent=on?'🔴 聽您說…（停頓就送出）':'🎤 按我說話';}
+function noMic(){rec=null;micUI(false);$('mic').hidden=true;document.querySelector('.send').hidden=false;$('text').placeholder='按鍵盤的🎤說話';
+ if(!typed&&S.view==='chat'){typed=true;bubble('tip','這裡不能收音 → 點輸入框，用鍵盤的 🎤');}}
+function heard(){clearTimeout(quiet);micUI(false);if($('text').value.trim())send();}
+$('mic').onclick=()=>{
+ if(busy||S.end)return;
+ if(tts)tts.stop();
+ if(dict){
+  if(dict.active()){dict.stop().then(heard).catch(()=>micUI(false));return;}
+  micUI(true);dict.start().catch(e=>{micUI(false);if(e.code==='not_granted'||e.code==='unavailable')noMic()});
+  return;
+ }
+ if(rec){rec.stop();return;}
+ if(!SR){noMic();return;}
+ rec=new SR();rec.lang='zh-TW';
+ rec.onresult=e=>{$('text').value+=e.results[0][0].transcript};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='audio-capture')noMic()};
+ rec.onend=()=>{if(rec){rec=null;heard()}};
+ try{rec.start();micUI(true)}catch(e){noMic()}
+};
+
+function comp(){
+ compCar=compCar||S.car;
+ $('cars2').textContent='';
+ CARS.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===compCar);b.onclick=()=>{compCar=c;comp()};$('cars2').append(b)});
+ const c=RIVALS[compCar],all=[c.mg,...c.list.map(x=>[x[1],x[2]])],lo=Math.min(...all.map(a=>a[0]))*.9,hi=Math.max(...all.map(a=>a[1]))*1.02;
+ const card=(n,a,b,x,y,mg)=>`<div class="rv${mg?' mg':''}"><b>${n}</b><em>${a===b?a:a+'–'+b}</em><div class="rng"><i style="left:${(a-lo)/(hi-lo)*100}%;width:${Math.max(3,(b-a)/(hi-lo)*100)}%"></i></div><p>${x}</p>${y?`<p>🛡️ ${y}</p>`:''}</div>`;
+ $('rivals').innerHTML=card('⭐ MG '+compCar.replace('MG ',''),c.mg[0],c.mg[1],'👍 '+c.mg[2],'',1)+c.list.map(x=>card(x[0],x[1],x[2],'⚔️ '+x[3],x[4])).join('');
+}
+const QI=['name','tel','model','color','price','off','tax','trade','plate','ins','acc','dep','loan','n','rate','memo'];
+const num=i=>Math.max(0,parseFloat($('q_'+i).value.replace(/[,，\s]/g,''))||0);
+const money=v=>'NT$ '+Math.round(v).toLocaleString('en-US');
+TRIMS.forEach(t=>{const o=document.createElement('option');o.textContent=t[0];o.value=t[0];$('q_model').append(o)});
+function calc(){
+ const total=num('price')-num('off')-num('tax')-num('trade')+num('plate')+num('ins')+num('acc');
+ const L=num('loan'),n=num('n'),m=num('rate')/1200,pay=L&&n?(m?L*m/(1-Math.pow(1+m,-n)):L/n):0;
+ return {total,pay,n};
+}
+function qupdate(){
+ const c=calc();$('qsum').textContent='總價 '+money(c.total);
+ const x=document.createElement('small');x.textContent=(num('dep')?'扣訂金後 '+money(c.total-num('dep'))+'　':'')+(c.pay?`月付約 ${money(c.pay)} × ${c.n} 期`:'');$('qsum').append(x);
+ S.q={};QI.forEach(i=>S.q[i]=$('q_'+i).value);$('qimg').hidden=$('qsave').hidden=$('qnote').hidden=true;
+}
+function quote(){
+ $('qshow').hidden=!inChat;
+ if(S.q)QI.forEach(i=>$('q_'+i).value=S.q[i]||'');
+ if(!$('q_price').value)$('q_price').value=TRIMS.find(t=>t[0]===$('q_model').value)[1];
+ qupdate();
+}
+$('qf').addEventListener('input',e=>{if(e.target.id==='q_model')$('q_price').value=TRIMS.find(t=>t[0]===e.target.value)[1];if(e.target.id!=='q_photo')qupdate()});
+$('q_photo').onchange=async e=>{carPhoto=null;const f=e.target.files[0];if(f)try{carPhoto=await createImageBitmap(f)}catch(x){}qupdate()};
+$('qclear').onclick=()=>{S.q=null;carPhoto=null;QI.concat('photo').forEach(i=>{if(i!=='model')$('q_'+i).value=''});quote()};
+function draw(){
+ const rows=[['客戶',$('q_name').value],['電話',$('q_tel').value],['車型','MG '+$('q_model').value],['車色',$('q_color').value],['車價',money(num('price'))]];
+ [['off','折扣','− '],['tax','貨物稅減徵','− '],['trade','舊換新','− '],['plate','領牌/稅費',''],['ins','保險',''],['acc','配件','']].forEach(([i,l,p])=>{if(num(i))rows.push([l,p+money(num(i))])});
+ const c=calc();rows.push(['總價',money(c.total)]);
+ if(num('dep'))rows.push(['訂金',money(num('dep'))],['尾款',money(c.total-num('dep'))]);
+ if(c.pay)rows.push(['貸款',money(num('loan'))],['月付約',money(c.pay)+' × '+c.n+' 期']);
+ if($('q_memo').value)rows.push(['備註',$('q_memo').value]);
+ const W=900,ph=carPhoto?Math.min(700,carPhoto.height*820/carPhoto.width):0;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=170+rows.length*62+(ph?ph+30:0)+250;
+ const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,cv.height);
+ g.fillStyle='#c8102e';g.fillRect(0,0,W,130);g.fillStyle='#fff';g.font='bold 48px sans-serif';g.fillText('順怡 MG 潭子所　報價單',40,82);
+ g.font='24px sans-serif';g.textAlign='right';g.fillText(new Date().toLocaleDateString('zh-TW'),W-40,118);g.textAlign='left';
+ let y=190;
+ rows.forEach(([l,v])=>{const big=l==='總價'||l==='月付約';g.fillStyle=big?'#c8102e':'#555';g.font=(big?'bold ':'')+'30px sans-serif';g.fillText(l,40,y);
+  g.fillStyle=big?'#c8102e':'#111';g.font=(big?'bold 40px':'32px')+' sans-serif';g.textAlign='right';g.fillText(String(v),W-40,y,600);g.textAlign='left';
+  g.fillStyle='#e5e5e5';g.fillRect(40,y+18,W-80,2);y+=62;});
+ if(ph){const w=ph*carPhoto.width/carPhoto.height;g.drawImage(carPhoto,(W-w)/2,y,w,ph);y+=ph+30;}
+ g.fillStyle='#111';g.font='bold 32px sans-serif';g.fillText('銷售顧問 馮昱　0970016200',40,y+30);
+ g.font='26px sans-serif';g.fillText('台中市潭子區中山路一段420號　04-2532-5200',40,y+78);
+ g.fillStyle='#777';g.font='22px sans-serif';g.fillText('本單為試算，實際價格、優惠與貸款條件以訂購合約及公司公告為準。',40,y+130);
+ return cv;
+}
+$('qmake').onclick=()=>{const cv=draw();$('qimg').src=cv.toDataURL('image/png');$('qimg').hidden=$('qnote').hidden=false;
+ $('qsave').hidden=false;
+ $('qsave').onclick=()=>cv.toBlob(b=>{if(dl){dl.save({filename:'MG報價單.png',data:b}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='MG報價單.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});};
+function openTool(v,fromChat){
+ inChat=fromChat;compCar=S.car;
+ document.querySelectorAll('.home').forEach(b=>b.textContent=fromChat?'⬅️ 回對話':'🏠');
+ show(v);
+ if(v==='comp')comp();
+ else{
+  const k=S.car.replace('MG ','').split(' ')[0],t=TRIMS.find(t=>t[0].startsWith(k));
+  if(fromChat&&!(S.q&&S.q.model.startsWith(k))){S.q=null;$('q_model').value=t[0];$('q_price').value=t[1];}
+  quote();
+ }
+}
+function back(){if(inChat){show('chat');$('log').scrollTop=1e9;}else home();}
+$('toQuote').onclick=()=>openTool('quote',false);
+$('toComp').onclick=()=>openTool('comp',false);
+$('cQuote').onclick=()=>openTool('quote',true);
+$('cComp').onclick=()=>openTool('comp',true);
+document.querySelectorAll('.home').forEach(b=>b.onclick=back);
+$('qshow').onclick=()=>{
+ if(busy||S.end){back();return;}
+ const c=calc(),txt=`（出示報價單：MG ${$('q_model').value}，車價 ${money(num('price'))}，總價 ${money(c.total)}`+(c.pay?`，貸款 ${money(num('loan'))}，月付約 ${money(c.pay)} × ${c.n} 期`:'')+'）';
+ back();$('text').value=txt;send();
+};
+$('photo').onclick=()=>{if(!canImg){bubble('tip','這個畫面不能傳照片給客人看');return;}$('file').click()};
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||busy||S.end)return;shot=f;send()};
+
+function boot(d){
+ if(d&&d.view){S=d;inChat=!!d.inChat;}
+ cars();show(S.view);
+ if(S.view==='chat'){redraw();}
+ if(S.view==='result'&&S.report)result();
+ if(S.view==='comp'||S.view==='quote')openTool(S.view,inChat);
+ if(inChat&&S.view!=='chat')redraw();
+}
+window.claude?.hot?.snapshot?.(()=>({...S,inChat}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+if(window.claude?.use){
+ claude.use('sample').then(x=>{sample=x;x&&x.limits&&x.limits().then(l=>canImg=!!l.images).catch(()=>{})});
+ claude.use('downloads').then(x=>dl=x);
+ claude.use('dictation').then(d=>{dict=d;if(!d)return;document.querySelector('.send').hidden=true;d.onFinal(e=>{$('text').value+=e.text;hush()});d.onPartial(e=>{if(e.text)hush()})});
+ claude.use('tts').then(x=>{tts=x;if(!x)$('voice').hidden=true});
+}else $('voice').hidden=true;
+</script>
+</body>
+</html>
