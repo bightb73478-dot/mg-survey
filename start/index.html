@@ -41,7 +41,7 @@ h1{margin:6px 0 4px;text-align:center;font-size:27px}
 .alt{text-align:center;font-size:15px;color:#666;margin:6px 0}
 .done{text-align:center;padding:10px 0}
 .done .mk{font-size:56px}.done h2{font-size:26px;margin:6px 0}.done p{font-size:17px;color:#555;margin:6px 0 16px}
-.ct{margin:16px 0 0;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.08);text-align:center}.ct b{display:block;font-size:18px;margin-bottom:10px}.ct a{display:block;text-decoration:none;border-radius:12px;padding:13px 10px;font-size:18px;font-weight:800;margin:0 0 8px;color:#fff}.ct .l{background:#06c755}.ct .f{background:#1877f2}.ct .i{background:#c13584}.ct .t{background:#fff;color:#c8102e;border:2px solid #c8102e}.fx{position:fixed;right:10px;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:9}.fx a{width:68px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;border-radius:14px;font-size:13px;font-weight:800;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.3)}.fx a i{font-style:normal;font-size:26px;line-height:1}.fx .l{background:#06c755}.fx .t{background:#c8102e}.hide{display:none}
+.ct{margin:16px 0 0;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.08);text-align:center}.ct b{display:block;font-size:18px;margin-bottom:10px}.ct a{display:block;text-decoration:none;border-radius:12px;padding:13px 10px;font-size:18px;font-weight:800;margin:0 0 8px;color:#fff}.ct .l{background:#06c755}.ct .f{background:#1877f2}.ct .i{background:#c13584}.ct .t{background:#fff;color:#c8102e;border:2px solid #c8102e}.fx{position:fixed;right:10px;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:9}.fx a{width:68px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;border-radius:14px;font-size:13px;font-weight:800;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.3)}.fx a i{font-style:normal;font-size:26px;line-height:1}.fx .l{background:#06c755}.fx .t{background:#c8102e}@media(min-width:768px){.w{max-width:1000px;padding-top:10px}h1{font-size:30px;margin:2px 0}.sub{margin:0 0 8px}.cnt{margin:0 0 6px}.q{padding:14px 18px 10px}.q h2{margin:0 0 12px}#qo.c1{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#qo.c1 .o{margin:0;height:100%}#qo.c1 .oc img{height:130px}#qo.c1 .o:not(.oc){flex-direction:column;justify-content:center;text-align:center}#qo.c1 .o:not(.oc) i{font-size:56px;width:auto}.bk{margin:4px auto 0}.ct{display:none}.by{font-size:13px}}.hide{display:none}
 </style></head><body><div class="w">
 <div class="by">順怡 MG 汽車潭子所</div>
 <h1>1 分鐘，幫您準備專屬方案</h1><p class="sub">只要 6 題，很快填完</p>
@@ -70,7 +70,7 @@ function show(){
  var q=Q[i];$("qt").textContent="第 "+(i+1)+" 題　"+q.t;$("cn").textContent="共 6 題";$("pb").style.width=(i/6*100)+"%";
  $("bk").style.visibility=i?"visible":"hidden";
  var h="";q.o.forEach(function(o,j){h+='<button type="button" class="o'+(o[3]?' oc':'')+'" data-j="'+j+'">'+(o[3]?'<img src="'+o[3]+'" alt="'+o[1]+'">':'<i>'+o[0]+'</i>')+'<span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'});
- $("qo").innerHTML=h;
+ $("qo").innerHTML=h;$("qo").className=q.o[0][3]?"c1":"";
  Array.prototype.forEach.call($("qo").querySelectorAll(".o"),function(b){b.onclick=function(){A[q.id]=+b.getAttribute("data-j");if(i<Q.length-1){i++;show()}else last()}});
 }
 $("bk").onclick=function(){if(i){i--;show()}};
