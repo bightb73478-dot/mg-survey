@@ -58,6 +58,7 @@ var Q=[
 {id:"test",t:"需要試駕嗎？",o:[["✅","需要，幫我安排",""],["🕐","先不用，之後再說",""]]}
 ];
 var CITY=["基隆市","台北市","新北市","桃園市","新竹市","新竹縣","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"];
+var TC=["中區","東區","南區","西區","北區","北屯區","西屯區","南屯區","太平區","大里區","霧峰區","烏日區","豐原區","后里區","石岡區","東勢區","和平區","新社區","潭子區","大雅區","神岡區","大肚區","沙鹿區","龍井區","梧棲區","清水區","大甲區","外埔區","大安區"];
 var LINE="https://line.me/ti/p/QrZBX3_JUj",GF="https://docs.google.com/forms/d/e/1FAIpQLSf-XG5JNd0GG5d3TLB0YdsNE-UEkB_VqFieb0m34dk5VJENYA/formResponse";
 var i=0,A={};
 function $(x){return document.getElementById(x)}
@@ -74,21 +75,24 @@ function last(){
  $("pb").style.width="83%";
  var h='<div class="q"><h2>第 6 題　留個聯絡方式</h2><div class="fm" style="background:none;padding:0"><select id="ct"><option value="">居住縣市</option>';
  CITY.forEach(function(c){h+='<option>'+c+'</option>'});
- h+='</select><input id="nm" placeholder="姓名" autocomplete="name"><input id="ph" placeholder="手機（10 碼數字）" inputmode="numeric" maxlength="10" autocomplete="tel"><div class="or">或</div><input id="ln" placeholder="LINE ID" autocomplete="off"><p class="nt" style="margin:0 0 8px">手機和 LINE 填一個就可以</p><p class="err" id="er"></p><button class="bt b1" id="sb" type="button">送出</button><button class="bk" id="bk2" type="button">‹ 上一題</button></div></div>';
+ h+='</select><select id="dt" class="hide"></select><input id="dx" class="hide" placeholder="鄉鎮市區（例：大里區）"><input id="nm" placeholder="姓名" autocomplete="name"><input id="ph" placeholder="手機（10 碼數字）" inputmode="numeric" maxlength="10" autocomplete="tel"><div class="or">或</div><input id="ln" placeholder="LINE ID" autocomplete="off"><p class="nt" style="margin:0 0 8px">手機和 LINE 填一個就可以</p><p class="err" id="er"></p><button class="bt b1" id="sb" type="button">送出</button><button class="bk" id="bk2" type="button">‹ 上一題</button></div></div>';
  $("qa").classList.add("hide");$("rs").innerHTML=h;$("rs").classList.remove("hide");window.scrollTo(0,0);
  $("ph").oninput=function(){this.value=this.value.replace(/\D/g,"")};
+ $("ct").onchange=function(){var tc=this.value=="台中市",d=$("dt");d.innerHTML='<option value="">鄉鎮市區</option>'+TC.map(function(x){return'<option>'+x+'</option>'}).join("");d.classList.toggle("hide",!tc);$("dx").classList.toggle("hide",tc||!this.value)};
  $("sb").onclick=send;
  $("bk2").onclick=function(){$("rs").classList.add("hide");$("qa").classList.remove("hide");show();window.scrollTo(0,0)};
 }
 function send(){
  var c=$("ct").value,n=$("nm").value.trim(),p=$("ph").value.trim(),l=$("ln").value.trim(),er=$("er"),sb=$("sb");
  if(!c){er.textContent="請選居住縣市";return}
+ var d=c=="台中市"?$("dt").value:$("dx").value.trim();
+ if(!d){er.textContent="請填鄉鎮市區";return}
  if(!n){er.textContent="請填姓名";return}
  if(!p&&!l){er.textContent="手機或 LINE 請至少填一個";return}
  if(p&&!/^\d{10}$/.test(p)){er.textContent="手機請填 10 碼數字";return}
  er.textContent="";sb.disabled=true;sb.textContent="送出中…";
  var car=Q[0].o[A.car][1];
- var b=new URLSearchParams({"entry.577627943":"廣告問卷（第一層）","entry.208126389":n,"entry.404886570":p,"entry.1969280147":l,"entry.954930057":car+"｜"+Q[1].o[A.pay][1]+"｜試駕："+Q[4].o[A.test][1],"entry.129405648":txt()+"\n居住縣市："+c});
+ var b=new URLSearchParams({"entry.577627943":"廣告問卷（第一層）","entry.208126389":n,"entry.404886570":p,"entry.1969280147":l,"entry.954930057":car+"｜"+Q[1].o[A.pay][1]+"｜試駕："+Q[4].o[A.test][1],"entry.129405648":txt()+"\n居住地區："+c+d});
  fetch(GF,{method:"POST",mode:"no-cors",body:b}).then(function(){
   $("rs").innerHTML='<div class="q done"><div class="mk">✅</div><h2>收到了！</h2><p>我們會盡快用電話或 LINE 聯絡您。<br>想更快，也可以直接加 LINE。</p><a class="bt b3" href="'+LINE+'" target="_blank" rel="noopener">💬 加 LINE</a></div>';window.scrollTo(0,0);
  }).catch(function(){sb.disabled=false;sb.textContent="送出";er.textContent="送出失敗，請確認網路後再按一次。"});
