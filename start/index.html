@@ -52,6 +52,8 @@ h1{margin:6px 0 4px;text-align:center;font-size:27px}
 </div>
 <div class="fx"><a class="l" href="https://line.me/ti/p/QrZBX3_JUj" target="_blank" rel="noopener"><i>💬</i>LINE</a><a class="t" href="tel:0970016200"><i>📞</i>電話</a></div>
 <script>
+function goLine(e){var ua=navigator.userAgent,m=/Android|iPhone|iPad|iPod/i.test(ua);if(!m)return;e.preventDefault();var t=Date.now();location.href="line://ti/p/QrZBX3_JUj";setTimeout(function(){if(!document.hidden&&Date.now()-t<2500)location.href="https://line.me/ti/p/QrZBX3_JUj"},1400)}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="line.me/ti/p"]');if(a)goLine(e)});
 var Q=[
 {id:"car",t:"想看哪一款車？",o:[["🅿️","MG ZS",'小型 SUV｜最低 57.4 萬起',"../dm_zs.jpg"],["🚙","MG HS",'中型 SUV｜最低 74.7 萬起',"../dm_hs_f.jpg"],["🚌","MG G50 PLUS",'七人座｜最低 95.5 萬起',"../dm_g50.jpg"],["🤔","還不確定，請幫我推薦",""]]},
 {id:"pay",t:"打算怎麼付款？",o:[["💵","現金",""],["🏦","貸款",""],["🤔","還沒決定",""]]},
