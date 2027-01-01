@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>1 分鐘找到適合您的 MG</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f4f4f6;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1b1b1f}
+.w{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+.by{text-align:center;font-size:14px;color:#777}
+h1{margin:6px 0 4px;text-align:center;font-size:27px}
+.sub{text-align:center;color:#777;font-size:15px;margin:0 0 14px}
+.bar{height:8px;background:#e3e3e8;border-radius:4px;overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;background:#c8102e;width:0;transition:width .25s}
+.cnt{text-align:right;font-size:14px;color:#888;margin:0 0 10px}
+.q{background:#fff;border-radius:16px;padding:18px 14px 14px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.q h2{margin:0 0 14px;font-size:22px;text-align:center}
+.o{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:15px 14px;border:2px solid #e4e4e9;background:#fff;border-radius:14px;font-size:19px;font-weight:700;text-align:left;cursor:pointer;color:#1b1b1f}
+.o:active,.o:hover{border-color:#c8102e;background:#fff5f6}
+.o i{font-style:normal;font-size:30px;width:36px;text-align:center}
+.o small{display:block;font-weight:400;font-size:14px;color:#888;margin-top:2px}
+.bk{display:block;margin:8px auto 0;background:none;border:0;color:#888;font-size:16px;padding:8px}
+.tag{display:inline-block;background:#c8102e;color:#fff;font-size:15px;font-weight:700;padding:5px 14px;border-radius:99px;margin:12px 0 6px}
+.res img{width:100%;border-radius:14px;display:block}
+.res h2{margin:0;font-size:30px}
+.pr{color:#c8102e;font-weight:800;font-size:20px;margin:2px 0 12px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.why div{background:#f4f4f6;border-radius:12px;padding:10px 4px;text-align:center;font-size:15px;font-weight:700}
+.why i{display:block;font-style:normal;font-size:26px;margin-bottom:3px}
+.plan{border:2px solid #c8102e;border-radius:14px;padding:12px 14px;margin:0 0 14px;text-align:left}
+.plan b{font-size:18px}
+.plan ul{margin:8px 0 0;padding:0;list-style:none}
+.plan li{padding:8px 0;border-top:1px solid #f0d5d9;font-size:17px;font-weight:600;display:flex;gap:8px}
+.plan li:first-child{border-top:0}
+.nt{font-size:13px;color:#888;margin:8px 0 0}
+.fm{background:#fff5f6;border-radius:14px;padding:14px;margin:0 0 12px;text-align:left}
+.fm b{font-size:19px;display:block;margin-bottom:4px}
+.fm p{margin:0 0 10px;font-size:15px;color:#666}
+.fm input{width:100%;font-size:20px;padding:13px;border:2px solid #e4e4e9;border-radius:12px;margin:0 0 10px;font-family:inherit}
+.fm input:focus{outline:0;border-color:#c8102e}
+.err{color:#c8102e;font-size:15px;font-weight:700;margin:0 0 8px;min-height:0}
+.bt{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:16px 10px;font-size:20px;font-weight:800;margin:0 0 10px;font-family:inherit;cursor:pointer}
+.b1{background:#c8102e;color:#fff}.b3{background:#06c755;color:#fff}.bt:disabled{opacity:.6}
+.alt{text-align:center;font-size:15px;color:#666;margin:6px 0}
+.done{text-align:center;padding:10px 0}
+.done .mk{font-size:56px}.done h2{font-size:26px;margin:6px 0}.done p{font-size:17px;color:#555;margin:6px 0 16px}
+.hide{display:none}
+</style></head><body><div class="w">
+<div class="by">順怡 MG 汽車潭子所</div>
+<h1>1 分鐘找到適合您的 MG</h1><p class="sub">5 個小問題，直接告訴您適合哪一台</p>
+<div id="qa"><div class="bar"><i id="pb"></i></div><div class="cnt" id="cn"></div><div class="q"><h2 id="qt"></h2><div id="qo"></div><button class="bk" id="bk" type="button">‹ 上一題</button></div></div>
+<div id="rs" class="res hide"></div>
+<noscript><p>請開啟 JavaScript 後再填寫。</p></noscript>
+</div>
+<script>
+var Q=[
+{id:"who",t:"這台車主要誰在用？",o:[["🧑","自己通勤、日常代步",{ZS:2,HS:1}],["👫","夫妻或小家庭",{HS:2,ZS:1}],["👨‍👩‍👧‍👦","全家出遊，常載長輩小孩",{G50:4,HS:1}],["🧒","給子女或長輩開",{ZS:3}],["🏢","公司或工作用",{HS:2,ZS:1}]]},
+{id:"care",t:"最在意什麼？",o:[["🅿️","好開好停、省心",{ZS:3}],["🛋️","空間大、坐得舒服",{G50:3,HS:1}],["🛡️","安全與駕駛輔助",{HS:2,G50:1}],["💰","價格划算",{ZS:2,HS:1}]]},
+{id:"bud",t:"預算大概多少？",o:[["💰","70 萬以內",{ZS:4}],["💰💰","70～90 萬",{HS:3,ZS:1}],["💰💰💰","90 萬以上",{G50:3,HS:1}],["🤔","還沒概念，想先聽建議",{}]]},
+{id:"when",t:"打算多久內換車？",o:[["🔥","1 個月內",{}],["📅","3 個月內",{}],["🗓️","半年內",{}],["👀","先了解看看",{}]]},
+{id:"old",t:"家裡有舊車要處理嗎？",o:[["🆕","沒有，直接買新車",{}],["♻️","有，想報廢換新（可申請補助）",{}],["🚗","有，想估價折抵",{}]]}
+];
+var C={
+ZS:{n:"MG ZS",k:"小型 SUV｜5 人座",p:"最低 57.4 萬起",img:"dm_zs.jpg",why:[["🅿️","好停好開"],["💰","入門價位"],["🧳","後廂大"]],
+ l:["指定車型再送 2.5 萬購車金","新購補助 5 萬＋汰舊換新 5 萬（另行申請）"]},
+HS:{n:"MG HS",k:"中型 SUV｜5 人座",p:"最低 74.7 萬起",img:"dm_hs_f.jpg",why:[["🚀","1.5T 180 匹"],["👨‍👩‍👧","全家夠用"],["🛡️","智駕配備齊"]],
+ l:["再送 1.2 萬購車金（僅剩電掣白，售完為止）","新購補助 5 萬＋汰舊換新 5 萬（另行申請）"]},
+G50:{n:"MG G50 PLUS",k:"七人座",p:"最低 95.5 萬起",img:"dm_g50.jpg",why:[["🚌","2+2+3 七人座"],["🛋️","第二排獨立座椅"],["🛡️","MG Pilot 2.0"]],
+ l:["指定車型再送 3 萬","新購補助 5 萬＋汰舊換新 5 萬（另行申請）"]}
+};
+var LINE="https://line.me/ti/p/QrZBX3_JUj",GF="https://docs.google.com/forms/d/e/1FAIpQLSf-XG5JNd0GG5d3TLB0YdsNE-UEkB_VqFieb0m34dk5VJENYA/formResponse";
+var i=0,A={},best="ZS";
+function $(x){return document.getElementById(x)}
+function show(){
+ var q=Q[i];$("qt").textContent=q.t;$("cn").textContent="第 "+(i+1)+" 題，共 "+Q.length+" 題";$("pb").style.width=(i/Q.length*100)+"%";
+ $("bk").style.visibility=i?"visible":"hidden";
+ var h="";q.o.forEach(function(o,j){h+='<button type="button" class="o" data-j="'+j+'"><i>'+o[0]+'</i><span>'+o[1]+'</span></button>'});
+ $("qo").innerHTML=h;
+ Array.prototype.forEach.call($("qo").querySelectorAll(".o"),function(b){b.onclick=function(){A[q.id]=+b.getAttribute("data-j");if(i<Q.length-1){i++;show()}else done()}});
+}
+$("bk").onclick=function(){if(i){i--;show()}};
+function txt(){return Q.map(function(q){return q.t+"："+q.o[A[q.id]][1]}).join("\n")}
+function done(){
+ var s={ZS:0,HS:0,G50:0};
+ Q.forEach(function(q){var w=q.o[A[q.id]][2];for(var x in w)s[x]+=w[x]});
+ var pref=A.bud==0?["ZS","HS","G50"]:A.bud==1?["HS","ZS","G50"]:A.bud==2?["G50","HS","ZS"]:["ZS","HS","G50"];
+ best=pref.slice().sort(function(a,b){return s[b]-s[a]||pref.indexOf(a)-pref.indexOf(b)})[0];
+ var c=C[best];
+ var h='<div class="q" style="text-align:center"><img src="'+c.img+'" alt="'+c.n+'"><span class="tag">最適合您</span><h2>'+c.n+'</h2><div class="pr">'+c.k+'｜'+c.p+'</div><div class="why">';
+ c.why.forEach(function(w){h+='<div><i>'+w[0]+'</i>'+w[1]+'</div>'});
+ h+='</div><div class="plan"><b>🧧 新春優惠</b><ul>';
+ c.l.forEach(function(p){h+='<li><span>✔</span><span>'+p+'</span></li>'});
+ h+='</ul><p class="nt">實際方案以店內與原廠公告為準。</p></div>';
+ h+='<div class="fm"><b>📩 幫您算專屬方案</b><p>留下姓名和手機，我們算好頭款、月付，直接聯絡您。</p><input id="nm" placeholder="姓名" autocomplete="name"><input id="ph" placeholder="手機（10 碼數字）" inputmode="numeric" maxlength="10" autocomplete="tel"><p class="err" id="er"></p><button class="bt b1" id="sb" type="button">送出，幫我算方案</button></div>';
+ h+='<a class="bt b3" href="'+LINE+'" target="_blank" rel="noopener">💬 不想留電話？加 LINE 直接問</a></div>';
+ $("qa").classList.add("hide");$("rs").innerHTML=h;$("rs").classList.remove("hide");window.scrollTo(0,0);
+ $("ph").oninput=function(){this.value=this.value.replace(/\D/g,"")};
+ $("sb").onclick=send;
+}
+function send(){
+ var n=$("nm").value.trim(),p=$("ph").value.trim(),er=$("er"),sb=$("sb");
+ if(!n){er.textContent="請填姓名";return}
+ if(!/^\d{10}$/.test(p)){er.textContent="手機請填 10 碼數字";return}
+ er.textContent="";sb.disabled=true;sb.textContent="送出中…";
+ var b=new URLSearchParams({"entry.577627943":"廣告問卷（第一層）","entry.208126389":n,"entry.404886570":p,"entry.954930057":"想了解專屬方案｜推薦 "+C[best].n,"entry.129405648":txt()});
+ fetch(GF,{method:"POST",mode:"no-cors",body:b}).then(function(){
+  $("rs").innerHTML='<div class="q done"><div class="mk">✅</div><h2>收到了！</h2><p>我們會盡快用電話或 LINE 聯絡您。<br>想更快，也可以直接加 LINE。</p><a class="bt b3" href="'+LINE+'" target="_blank" rel="noopener">💬 加 LINE</a></div>';window.scrollTo(0,0);
+ }).catch(function(){sb.disabled=false;sb.textContent="送出，幫我算方案";er.textContent="送出失敗，請確認網路後再按一次。"});
+}
+show();
+</script></body></html>
