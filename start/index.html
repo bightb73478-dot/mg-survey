@@ -16,7 +16,7 @@ h1{margin:6px 0 4px;text-align:center;font-size:27px}
 .o:active,.o:hover{border-color:#c8102e;background:#fff5f6}
 .o i{font-style:normal;font-size:30px;width:36px;text-align:center}
 .o small{display:block;font-weight:400;font-size:14px;color:#888;margin-top:2px}
-.oc{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px 12px}.oc img{width:100%;height:150px;object-fit:contain;border-radius:10px;display:block}.oc span{font-size:21px}.bk{display:block;margin:8px auto 0;background:none;border:0;color:#888;font-size:16px;padding:8px}
+.oc{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px 12px}.oc .ph{width:100%;height:150px;background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:10px}.oc span{font-size:21px}.bk{display:block;margin:8px auto 0;background:none;border:0;color:#888;font-size:16px;padding:8px}
 .tag{display:inline-block;background:#c8102e;color:#fff;font-size:15px;font-weight:700;padding:5px 14px;border-radius:99px;margin:12px 0 6px}
 .res img{width:100%;border-radius:14px;display:block}
 .res h2{margin:0;font-size:30px}
@@ -75,7 +75,7 @@ function $(x){return document.getElementById(x)}
 function show(){
  var q=Q[i];$("qt").textContent="第 "+(i+1)+" 題　"+q.t;$("cn").textContent="共 6 題";$("pb").style.width=(i/6*100)+"%";
  $("bk").style.visibility=i?"visible":"hidden";
- var h="";q.o.forEach(function(o,j){h+='<button type="button" class="o'+(o[3]?' oc':'')+'" data-j="'+j+'">'+(o[3]?'<img src="'+o[3]+'" alt="'+o[1]+'">':'<i>'+o[0]+'</i>')+'<span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'});
+ var h="";q.o.forEach(function(o,j){h+='<button type="button" class="o'+(o[3]?' oc':'')+'" data-j="'+j+'">'+(o[3]?'<div class="ph" role="img" aria-label="'+o[1]+'" style="background-image:url('+o[3]+')"></div>':'<i>'+o[0]+'</i>')+'<span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'});
  $("qo").innerHTML=h;$("qo").className=q.o[0][3]?"c1":"";
  Array.prototype.forEach.call($("qo").querySelectorAll(".o"),function(b){b.onclick=function(){A[q.id]=+b.getAttribute("data-j");if(i<Q.length-1){i++;show()}else last()}});
 }
